@@ -9,5 +9,6 @@ public abstract class Perk : ScriptableObject
     public string description;
     public Sprite icon;
 
+    public bool hasBeenApplied {  get; set; }
     public abstract void Apply(PlayerInfo player, Building building = null);
 }

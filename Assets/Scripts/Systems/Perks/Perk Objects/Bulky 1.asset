@@ -10,8 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1129694b10ad4b345b24cd2e6c9a97d0, type: 3}
-  m_Name: New Increase Player Speed I
+  m_Name: Bulky 1
   m_EditorClassIdentifier: 
-  perkName: 
-  description: 
-  icon: {fileID: 0}
+  perkName: Bulky 1
+  description: Increases the Player's Max HP by 30 Pointa
+  icon: {fileID: 21300000, guid: c1c86cd25d14d7b46a4a9618157dd5d7, type: 3}
+  addAmountMaxHP: 30

@@ -9,8 +9,10 @@ public class Reactor : MonoBehaviour
 
     [Header("Refs")]
     private Building buildingSystem;
-    [field: SerializeField] public GameObject shieldObj { get; private set; }
     [SerializeField] SceneLoader sceneLoader;
+    [SerializeField] PerkUI perkUI;
+    [field: SerializeField] public GameObject shieldObj { get; private set; }
+    
 
     [Header("Generator Upgrading")]
     [SerializeField] public int currentUpgradeLevel;
@@ -26,7 +28,7 @@ public class Reactor : MonoBehaviour
     void Start()
     {
         buildingSystem = GetComponent<Building>();
-        
+        perkUI = FindObjectOfType<PerkUI>();
         
     }
 
@@ -48,9 +50,13 @@ public class Reactor : MonoBehaviour
         {
             sceneLoader.LoadWinMenu();
         }
-        
-        //Increase Generator Max HP and Heal to Max
-        buildingSystem.IncreaseMaxHP(upgGenMaxHPAmount);
+        else
+        {
+            perkUI.ShowPerks();
+        }
+
+            //Increase Generator Max HP and Heal to Max
+            buildingSystem.IncreaseMaxHP(upgGenMaxHPAmount);
 
         //Increase Shield Max HP and Heal to Max
         shield.IncreaseMaxHP(upgShieldMaxHPAmount);

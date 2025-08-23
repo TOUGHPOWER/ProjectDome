@@ -4,12 +4,47 @@ using UnityEngine;
 
 public class PerkManager : MonoBehaviour
 {
-    public List<Perk> activePerks = new List<Perk>();
+    private PlayerInfo playerInfo;
+    private PerkUI perkUI;
 
-    public void AddPerk(Perk newPerk, PlayerInfo player, Building building = null)
+    [field:SerializeField] public List<Perk> playerPerkPool {  get; private set; }
+
+    [field: SerializeField] public List<Perk> buildingPerkPool { get; private set; }
+
+    [field: SerializeField] public List<Perk> activePlayerPerks { get; private set; }
+
+    [field: SerializeField] public List<Perk> activeBuildingPerks { get; private set; }
+
+
+
+
+    private void Start()
     {
-        newPerk.Apply(player, building);
-        activePerks.Add(newPerk);
+        playerInfo = FindObjectOfType<PlayerInfo>();
+        perkUI = FindObjectOfType<PerkUI>();
+    }
+
+
+    private void Update()
+    {
+
+    }
+
+    public void AddPlayerPerk(Perk newPerk)
+    {
+        newPerk.Apply(playerInfo);
+        activePlayerPerks.Add(newPerk);
+
+        if (perkUI.perkUIObj.activeInHierarchy)
+        {
+            perkUI.UnshowPerkUI();
+        }
+    }
+
+    public void AddBuildingPerk(Perk newPerk)
+    {
+        newPerk.Apply(playerInfo);
+        activeBuildingPerks.Add(newPerk);
     }
 
 

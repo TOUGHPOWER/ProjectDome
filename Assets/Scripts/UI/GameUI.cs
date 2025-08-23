@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class UIController : MonoBehaviour
+public class GameUI : MonoBehaviour
 {
     [Header("Refs")]
     [SerializeField] private Reactor reactor;

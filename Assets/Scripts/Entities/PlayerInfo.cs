@@ -8,9 +8,6 @@ public class PlayerInfo : Entity
     private float currentHP => CurrentHealth;
     private float maxHP => MaxHealth;
 
-    private int lastPerkNumber;
-    private int currentPerkNumber;
-
     [field: SerializeField] public int BaseMaxHealth { get; set; }
 
     [field:SerializeField] public int MaxNumEnergy { get; set; }
@@ -28,9 +25,6 @@ public class PlayerInfo : Entity
     {
         SetupHealthValues(BaseMaxHealth);
         canDeposit = true;
-
-        currentPerkNumber = CurrentPerks.Count;
-        lastPerkNumber = currentPerkNumber;
     }
 
     // Update is called once per frame
@@ -43,16 +37,7 @@ public class PlayerInfo : Entity
             canDeposit = false;
         }
 
-        if (lastPerkNumber != currentPerkNumber && currentPerkNumber > 0)
-        {
-            foreach (Perk perkCard in CurrentPerks)
-            {
-                if (!perkCard.hasBeenApplied)
-                {
-                    perkCard.Apply(this);
-                }
-            }
-        }
+        
 
 
     }

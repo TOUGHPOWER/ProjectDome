@@ -19,18 +19,19 @@ public class PerkUI : MonoBehaviour
 
     public void ShowPerks()
     {
-        
+        Time.timeScale = 0f;
         perkUIObj.SetActive(true);
         perkUIObj.GetComponent<Animator>().SetBool("ShowPerks",true);
-        Time.timeScale = 0f;
+        
     }
 
 
 
     public void UnshowPerkUI()
     {
-        perkUIObj.GetComponent<Animator>().SetBool("ShowPerks", false);
         Time.timeScale = 1f;
+        perkUIObj.GetComponent<Animator>().SetBool("ShowPerks", false);
+        
     }
 
     public void DisablePerkUI()

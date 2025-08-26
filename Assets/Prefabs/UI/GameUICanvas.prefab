@@ -3254,8 +3254,28 @@ PrefabInstance:
       value: UICard (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1172425234761963942}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: AddPlayerPerk
+      value: DeliverPerk
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PerkUICard, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6764997800938171395, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -3271,6 +3291,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+--- !u!114 &1172425234761963942 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3655918780768110843, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+  m_PrefabInstance: {fileID: 2520085361718989149}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75f7e0447769b49a3e9d8d6efb9d6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &3454501462613128418 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 939561891174507967, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
@@ -3369,8 +3400,28 @@ PrefabInstance:
       value: UICard (2)
       objectReference: {fileID: 0}
     - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8891946780202990237}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: AddPlayerPerk
+      value: DeliverPerk
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PerkUICard, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6764997800938171395, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -3391,6 +3442,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 939561891174507967, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
   m_PrefabInstance: {fileID: 5321817418496062054}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8891946780202990237 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3655918780768110843, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+  m_PrefabInstance: {fileID: 5321817418496062054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75f7e0447769b49a3e9d8d6efb9d6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7894269989704403386
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3491,11 +3553,46 @@ PrefabInstance:
       propertyPath: m_AnimationTriggers.m_PressedTrigger
       value: Pressed
       objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6859679839294013761}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: DeliverPerk
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PerkUICard, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2629839577499247487, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+--- !u!114 &6859679839294013761 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3655918780768110843, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}
+  m_PrefabInstance: {fileID: 7894269989704403386}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd75f7e0447769b49a3e9d8d6efb9d6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &6955785663902444549 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 939561891174507967, guid: f9e2136fcc3be0b4e85a4dfa36bf345b, type: 3}

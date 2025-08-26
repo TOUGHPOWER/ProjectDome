@@ -47,5 +47,10 @@ public class PerkManager : MonoBehaviour
         activeBuildingPerks.Add(newPerk);
     }
 
+    public Perk GetRandomPlayerPerk()
+    {
+        return playerPerkPool[Random.Range(0, playerPerkPool.Count)]; 
+    }
+
 
 }

@@ -93,7 +93,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2630c375f5cc314ca8a67cd5707bb18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activePlayerPerks: []
+  <playerPerkPool>k__BackingField:
+  - {fileID: 11400000, guid: 6084e29e2f632664cbaba9856b20e3fe, type: 2}
+  - {fileID: 11400000, guid: 1816b7ba96452754e9b0403fad8dcbef, type: 2}
+  - {fileID: 11400000, guid: 8096dc22306d71344ac3221c56bfa1c5, type: 2}
+  <buildingPerkPool>k__BackingField: []
+  <activePlayerPerks>k__BackingField: []
+  <activeBuildingPerks>k__BackingField: []
 --- !u!1001 &587752356690610848
 PrefabInstance:
   m_ObjectHideFlags: 0

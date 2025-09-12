@@ -18,11 +18,16 @@ public class EnergyBolt : MonoBehaviour
     void Start()
     {
         lineRenderer = GetComponent<LineRenderer>();
-        lineRenderer.enabled = true;
+        lineRenderer.enabled = false;
     }
 
     // Update is called once per frame
     void Update()
+    {
+        Fire();
+    }
+
+    private void Fire()
     {
         fireCooldown -= Time.deltaTime;
 
@@ -32,12 +37,11 @@ public class EnergyBolt : MonoBehaviour
 
             if (target != null)
             {
-                Fire(target.transform);
+                FireToTarget(target.transform);
                 fireCooldown = FireRate; // reset cooldown
             }
         }
     }
-
 
     private Collider2D FindTarget()
     {
@@ -60,7 +64,7 @@ public class EnergyBolt : MonoBehaviour
         return closest;
     }
 
-    private void Fire(Transform target)
+    private void FireToTarget(Transform target)
     {
         // Deal damage if enemy has health script
         BaseEnemy enemy = target.GetComponent<BaseEnemy>();
@@ -82,7 +86,8 @@ public class EnergyBolt : MonoBehaviour
 
         lineRenderer.enabled = true;   // turn it on
         yield return new WaitForSeconds(0.1f);
-        
+        lineRenderer.enabled = false;   // turn it of
+
     }
 
     private void OnDrawGizmosSelected()

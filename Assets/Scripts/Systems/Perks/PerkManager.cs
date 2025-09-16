@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PerkManager : MonoBehaviour
@@ -38,6 +39,11 @@ public class PerkManager : MonoBehaviour
         if (perkUI.perkUIObj.activeInHierarchy)
         {
             perkUI.UnshowPerkUI();
+        }
+
+        if (newPerk.name == "UnlockAttack" )
+        {
+            playerPerkPool.Remove(newPerk);
         }
     }
 

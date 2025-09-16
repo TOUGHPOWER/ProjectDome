@@ -10,7 +10,7 @@ public class SpawnManager : MonoBehaviour
 
     [SerializeField] bool isSpawning;
 
-    [SerializeField] float spawnRate;
+    [field:SerializeField] public float spawnRate {  get; set; }
 
     // Start is called before the first frame update
     void Start()

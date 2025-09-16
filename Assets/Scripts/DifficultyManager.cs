@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class DifficultyManager : MonoBehaviour
 {
+    [SerializeField] private SpawnManager spawnManager;
+
     [SerializeField] private float difficultyIncModifier;
 
     [SerializeField] private float modifierIncreaseValue;
@@ -14,11 +16,11 @@ public class DifficultyManager : MonoBehaviour
     [SerializeField] private string currentDifficulty;
 
     //Timeframe in Minutes
-    private (float min, float max) easyTimeframe = (0f, 2f);
+    private (float min, float max) easyTimeframe = (0f, 5f);
 
-    private (float min, float max) mediumTimeframe = (2.1f, 3f);
+    private (float min, float max) mediumTimeframe = (5.01f, 7f);
 
-    private (float min, float max) hardTimeframe = (3.1f, Mathf.Infinity);
+    private (float min, float max) hardTimeframe = (7.01f, Mathf.Infinity);
 
     private float elapsedTime;
     public string elapsedTimeStr {private set; get; }
@@ -30,12 +32,13 @@ public class DifficultyManager : MonoBehaviour
 
     private int lastElapsedTimeMinutes;
 
-    [SerializeField] List<GameObject> enemyPrefabs;
+    [SerializeField] private float secondsReduceEnemySpawn;
 
 
     // Start is called before the first frame update
     void Start()
     {
+        spawnManager = GetComponent<SpawnManager>();
         elapsedTime = 0f;
         UpdateDificulty();
     }
@@ -74,11 +77,13 @@ public class DifficultyManager : MonoBehaviour
         {
             currentDifficulty = difficulties[1];
             UpdateDifficultyModifier();
+            spawnManager.spawnRate -= secondsReduceEnemySpawn;
         }
         else if (elapsedTimeMinutes == hardTimeframe.min)
         {
             currentDifficulty = difficulties[2];
             UpdateDifficultyModifier();
+            spawnManager.spawnRate -= secondsReduceEnemySpawn;
         }
     }
 

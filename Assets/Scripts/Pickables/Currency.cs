@@ -5,6 +5,7 @@ using UnityEngine;
 public class Currency : MonoBehaviour
 {
     [SerializeField] PlayerInfo playerInfo;
+    private PickableSounds pickableSounds;
     [SerializeField] Currencies currencyType;
     [SerializeField] Sprite currencyObjectSprite;
     [SerializeField] int minValue;
@@ -14,6 +15,7 @@ public class Currency : MonoBehaviour
     void Start()
     {
        playerInfo = FindAnyObjectByType<PlayerInfo>();
+       pickableSounds = GetComponent<PickableSounds>();
     }
 
     // Update is called once per frame
@@ -30,8 +32,10 @@ public class Currency : MonoBehaviour
         }
         else if (currencyType == Currencies.Crystal)
         {
-            playerInfo.CurrentNumCrystals += amount;
+            playerInfo.CurrentNumScrap += amount;
         }
+
+        pickableSounds.PlayPickUpSfx();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

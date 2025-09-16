@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 9037546337023350592}
   - component: {fileID: 767789898031979761}
   - component: {fileID: 2173389483102211007}
+  - component: {fileID: 8329039091346406860}
   m_Layer: 7
   m_Name: Exploder
   m_TagString: Untagged
@@ -221,8 +222,8 @@ MonoBehaviour:
   <Damage>k__BackingField: 10
   targetPreferences: 03000000020000000100000000000000
   <Agent>k__BackingField: {fileID: 0}
-  currentTarget: {fileID: 0}
-  distanceToAttack: 3
+  <currentTarget>k__BackingField: {fileID: 0}
+  <isAttacking>k__BackingField: 0
   detectionRadius: 5
   secondsToUpdateTarget: 0.5
 --- !u!114 &767789898031979761
@@ -250,3 +251,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetType: 4
+--- !u!114 &8329039091346406860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7006265801739119992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed1129e6e77cd1049ae9a33d490fe136, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  getHitSfx: {fileID: 8300000, guid: c83c425e89521644eb557f1419a30dff, type: 3}

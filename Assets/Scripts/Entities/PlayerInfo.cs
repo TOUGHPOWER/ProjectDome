@@ -12,10 +12,10 @@ public class PlayerInfo : Entity
 
     [field:SerializeField] public int MaxNumEnergy { get; set; }
     [field: SerializeField] public int CurrentNumEnergy { get; set; }
-    [field: SerializeField] public int MaxNumCrystals { get; set; }
-    [field: SerializeField] public int CurrentNumCrystals { get; set; }
+    [field: SerializeField] public int MaxNumScrap { get; set; }
+    [field: SerializeField] public int CurrentNumScrap { get; set; }
 
-    [SerializeField] float despositRate = 1f;
+    [field: SerializeField] public float DespositRate { get; set; }
     [field: SerializeField] public bool isDepositing { get; set; }
     [field: SerializeField] public bool canDeposit { get; set; }
 
@@ -65,6 +65,7 @@ public class PlayerInfo : Entity
                     if (targetBuilding.needsRepairs &&
                         targetBuilding.CurrentAmountDeposited >= targetBuilding.RepairCost)
                     {
+                        targetBuilding.GetComponent<BuildingSounds>().PlayRepairSfx();
                         targetBuilding.FullHPHeal();
                         targetBuilding.CurrentAmountDeposited = 0;
                         if (!reactor.shieldObj.activeInHierarchy)
@@ -87,6 +88,7 @@ public class PlayerInfo : Entity
                 }
                 else if (targetBuilding.needsRepairs && targetBuilding.CurrentAmountDeposited >= targetBuilding.RepairCost)
                 {
+                    targetBuilding.GetComponent<BuildingSounds>().PlayRepairSfx();
                     targetBuilding.FullHPHeal();
                     targetBuilding.CurrentAmountDeposited = 0;
                     targetBuilding.needsRepairs = false;
@@ -100,7 +102,7 @@ public class PlayerInfo : Entity
                 break;
             }
 
-            yield return new WaitForSeconds(despositRate);
+            yield return new WaitForSeconds(DespositRate);
         }
 
         canDeposit = false;
@@ -120,5 +122,10 @@ public class PlayerInfo : Entity
     {
         CurrentNumEnergy += amountToAdd;
     }
-    
+
+    public void AddScrap(int amountToAdd)
+    {
+        CurrentNumScrap += amountToAdd;
+    }
+
 }

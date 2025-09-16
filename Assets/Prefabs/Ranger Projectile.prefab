@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: -191607679, guid: 60d3fc24620a5b14b858ae93542d8e2f, type: 3}
-  m_Color: {r: 0.8301887, g: 0.06657174, b: 0.06657174, a: 1}
+  m_Color: {r: 1, g: 0.3726415, b: 0.3726415, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -133,6 +133,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a90448a43dba244fa298b087069c9a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 6
-  damage: 4
-  lifetime: 5
+  speed: 5
+  damage: 2
+  lifetime: 20

@@ -8,6 +8,7 @@ TagManager:
   - Building
   - Reactor
   - PlayerAttack
+  - EnemyProjectile
   layers:
   - Default
   - TransparentFX

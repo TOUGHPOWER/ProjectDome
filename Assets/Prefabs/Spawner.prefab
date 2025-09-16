@@ -94,9 +94,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <playerPerkPool>k__BackingField:
+  - {fileID: 11400000, guid: 53eb8cad8cfc3724fb9fbeda3fe7d51d, type: 2}
+  - {fileID: 11400000, guid: e80a40d0c26b31a4b9a0fb2b8e1d8d64, type: 2}
+  - {fileID: 11400000, guid: f359e52b5a3a85c47b6dc8dfb4d0750c, type: 2}
+  - {fileID: 11400000, guid: 54812066ca2e9be47a657890644cbbd5, type: 2}
+  - {fileID: 11400000, guid: 42b7b765e830eb54e9426b775b3ba8de, type: 2}
   - {fileID: 11400000, guid: 6084e29e2f632664cbaba9856b20e3fe, type: 2}
-  - {fileID: 11400000, guid: 1816b7ba96452754e9b0403fad8dcbef, type: 2}
-  - {fileID: 11400000, guid: 8096dc22306d71344ac3221c56bfa1c5, type: 2}
+  - {fileID: 11400000, guid: 5c1f085e0218d7c49b349f474982fcde, type: 2}
+  - {fileID: 11400000, guid: f1d095f490022484fbe34d6bfe1d1dcd, type: 2}
   <buildingPerkPool>k__BackingField: []
   <activePlayerPerks>k__BackingField: []
   <activeBuildingPerks>k__BackingField: []
@@ -110,7 +115,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <enemiesToSpawn>k__BackingField.Array.size
@@ -119,7 +124,7 @@ PrefabInstance:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[0]
       value: 
-      objectReference: {fileID: 7006265801739119992, guid: 830af522aebf1c847a5c9e009b813962, type: 3}
+      objectReference: {fileID: 7006265801739119992, guid: f5466efb031723044985152e8d6f57bb, type: 3}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[1]
       value: 
@@ -203,7 +208,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <enemiesToSpawn>k__BackingField.Array.size
@@ -212,7 +217,7 @@ PrefabInstance:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[0]
       value: 
-      objectReference: {fileID: 7006265801739119992, guid: 830af522aebf1c847a5c9e009b813962, type: 3}
+      objectReference: {fileID: 7006265801739119992, guid: f5466efb031723044985152e8d6f57bb, type: 3}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[1]
       value: 
@@ -304,7 +309,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <enemiesToSpawn>k__BackingField.Array.size
@@ -313,7 +318,7 @@ PrefabInstance:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[0]
       value: 
-      objectReference: {fileID: 7006265801739119992, guid: 830af522aebf1c847a5c9e009b813962, type: 3}
+      objectReference: {fileID: 7006265801739119992, guid: f5466efb031723044985152e8d6f57bb, type: 3}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[1]
       value: 
@@ -405,7 +410,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <enemiesToSpawn>k__BackingField.Array.size
@@ -414,7 +419,7 @@ PrefabInstance:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[0]
       value: 
-      objectReference: {fileID: 7006265801739119992, guid: 830af522aebf1c847a5c9e009b813962, type: 3}
+      objectReference: {fileID: 7006265801739119992, guid: f5466efb031723044985152e8d6f57bb, type: 3}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[1]
       value: 
@@ -506,7 +511,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <enemiesToSpawn>k__BackingField.Array.size
@@ -515,7 +520,7 @@ PrefabInstance:
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[0]
       value: 
-      objectReference: {fileID: 7006265801739119992, guid: 830af522aebf1c847a5c9e009b813962, type: 3}
+      objectReference: {fileID: 7006265801739119992, guid: f5466efb031723044985152e8d6f57bb, type: 3}
     - target: {fileID: 2746529948952033367, guid: 4717b6b83f434b747ac687cb22874440, type: 3}
       propertyPath: <EnemiesToSpawn>k__BackingField.Array.data[1]
       value: 

@@ -6,9 +6,10 @@ using UnityEngine.Animations;
 
 public class Building : Entity
 {
-    [Header("Class Variables")]
 
-    public PlayerInfo playerInfo;
+    public PlayerInfo playerInfo {  get; private set; }
+
+    private BuildingSounds buildingSounds;
 
     [SerializeField] private float lastCurrentHealth;
     [field: SerializeField] public int BuildingMaxHP { get; private set;}
@@ -40,6 +41,7 @@ public class Building : Entity
     {
         playerInfo = FindObjectOfType<PlayerInfo>();
         buildingSR = gameObject.GetComponent<SpriteRenderer>();
+        buildingSounds = GetComponent<BuildingSounds>();
         buildingSR.sprite = currentBuildingSprite;
         if (BuildingType == BuildingTypes.Reactor)
         {
@@ -62,8 +64,6 @@ public class Building : Entity
         {
             if (IsBuilt )
             {
-               
-
                 if (CurrentHealth != lastCurrentHealth)
                 {
                     lastCurrentHealth = CurrentHealth;
@@ -137,6 +137,7 @@ public class Building : Entity
     public void Build()
     {
         IsBuilt = true;
+        buildingSounds.PlayBuildSfx();
         SetupHealthValues(BuildingMaxHP);
         lastCurrentHealth = CurrentHealth;
         currentBuildingSprite = builtSprite;

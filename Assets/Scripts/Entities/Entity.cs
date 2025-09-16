@@ -138,7 +138,7 @@ public abstract class Entity: MonoBehaviour
                 Destroy(gameObject);
                 break;
             case EntityType.Player:
-                Respawn();
+                sceneLoader.LoadLoseScene();
                 break;
             case EntityType.Shield:
                 DisableEntity();

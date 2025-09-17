@@ -160,6 +160,12 @@ public class Building : Entity
             //GetComponent<Animator>().runtimeAnimatorController = GetComponent<Extractor>().extractorAnim;
         }
 
+        if (BuildingType == BuildingTypes.TeslaTurret)
+        {
+            GetComponent<TeslaTurret>().isActive = true;
+            GetComponent<Animator>().SetBool("TeslaTurretBuilt", true);
+        }
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

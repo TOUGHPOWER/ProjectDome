@@ -10,6 +10,6 @@ public class IncreaseCamera : Perk
 
     public override void Apply(PlayerInfo player, Building building = null)
     {
-        player.GetComponent<CinemachineVirtualCamera>().m_Lens.OrthographicSize += addAmountToCameraIncrease;
+        player.GetComponentInChildren<CinemachineVirtualCamera>().m_Lens.OrthographicSize += addAmountToCameraIncrease;
     }
 }

@@ -8,5 +8,6 @@ public enum BuildingTypes
     Extractor,
     Turrets,
     Reactor,
+    TeslaTurret
 
 }

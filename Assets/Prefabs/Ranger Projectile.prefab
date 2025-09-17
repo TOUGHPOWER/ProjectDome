@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 1131803937687897094}
   - component: {fileID: -5838847443576638814}
   - component: {fileID: 8736115915435756777}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ranger Projectile
-  m_TagString: Untagged
+  m_TagString: EnemyProjectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -134,5 +134,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
-  damage: 2
-  lifetime: 20
+  damage: 3
+  lifetime: 40

@@ -405,10 +405,12 @@ MonoBehaviour:
   sceneLoader: {fileID: 0}
   <BaseMaxHealth>k__BackingField: 50
   <MaxNumEnergy>k__BackingField: 0
-  <CurrentNumEnergy>k__BackingField: 999
+  <CurrentNumEnergy>k__BackingField: 15
   <MaxNumScrap>k__BackingField: 0
   <CurrentNumScrap>k__BackingField: 0
   <DespositRate>k__BackingField: 0.9
+  <HpRegenRate>k__BackingField: 0
+  <HpRegenAmount>k__BackingField: 0
   <isDepositing>k__BackingField: 0
   <canDeposit>k__BackingField: 0
 --- !u!114 &164160262833702236
@@ -1545,7 +1547,7 @@ Transform:
   m_GameObject: {fileID: 8685315149397714149}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalPosition: {x: -1.44, y: 2.7, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []

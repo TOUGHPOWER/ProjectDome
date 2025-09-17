@@ -15,4 +15,4 @@ MonoBehaviour:
   perkName: Boosters
   description: Increase Player Movement Speed
   icon: {fileID: 21300000, guid: ee848e6c9636c6c4bac5828b14038b37, type: 3}
-  addAmountMoveModifier: 0.6
+  addAmountMoveModifier: 0.4

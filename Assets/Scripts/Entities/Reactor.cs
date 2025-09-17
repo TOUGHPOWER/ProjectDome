@@ -35,11 +35,7 @@ public class Reactor : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (buildingSystem.CurrentHealth <= 0)
-        {
-            sceneLoader.LoadLoseScene();
-            print("Load Lose Scene");
-        }
+        
     }
 
     public void Upgrade()

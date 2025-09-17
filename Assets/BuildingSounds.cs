@@ -32,14 +32,14 @@ public class BuildingSounds : MonoBehaviour
     public void PlayRepairSfx()
     {
         RandomizePitch();
-        audioSource.PlayOneShot(getHitSfx);
+        audioSource.PlayOneShot(repairSfx);
 
     }
 
     public void PlayBuildSfx()
     {
         RandomizePitch();
-        audioSource.PlayOneShot(getHitSfx);
+        audioSource.PlayOneShot(buildSfx);
 
     }
 

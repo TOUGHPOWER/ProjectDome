@@ -42,11 +42,32 @@ public class EnemyProjectile : MonoBehaviour
         // Try to get an EnemyHealth component from what we hit
         PlayerInfo player = other.GetComponent<PlayerInfo>();
 
+        
+
         // If it’s an enemy, apply damage and destroy projectile
         if (player != null)
         {
             player.TakeDamage(damage);
             Destroy(gameObject);
+        }
+        else if (other.GetComponent<Building>())
+        {
+            Building buildingHit = other.GetComponent<Building>();
+            if (buildingHit.IsBuilt)
+            {
+                buildingHit.TakeDamage(damage);
+                Destroy(gameObject);
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
+        else if(other.GetComponent<Shield>())
+        {
+            Shield shieldHit = other.GetComponent<Shield>();
+
+            shieldHit.TakeDamage(damage);
         }
     }
 }

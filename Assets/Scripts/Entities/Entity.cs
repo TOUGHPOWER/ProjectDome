@@ -25,6 +25,7 @@ public abstract class Entity: MonoBehaviour
         entAnimator = GetComponent<Animator>();
         RespawnLocation = transform.position;
         sceneLoader = FindAnyObjectByType<SceneLoader>();
+
     }
 
     public virtual void TakeDamage(int amountToReduceHP)

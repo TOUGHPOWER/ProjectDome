@@ -22,7 +22,7 @@ GameObject:
   - component: {fileID: 151859912831604641}
   m_Layer: 7
   m_Name: Ranger
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
   onDeathDropObject: {fileID: 8109511994651946069, guid: a76f2286ee0fd764c969831dddb1db58, type: 3}
   dieVFX: {fileID: 2098443394945949105, guid: a567865970468554d93947e8ba633808, type: 3}
   sceneLoader: {fileID: 0}
-  <StartingMaxHealth>k__BackingField: 50
+  <StartingMaxHealth>k__BackingField: 20
   <Damage>k__BackingField: 10
   targetPreferences: 00000000010000000300000002000000
   <Agent>k__BackingField: {fileID: 3261512029705832773}
@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <AttackRange>k__BackingField: 8.6
-  <FireRate>k__BackingField: 2
+  <FireRate>k__BackingField: 4
   projectilePrefab: {fileID: 5600339258558661635, guid: 252e7885268f44f47a62c8e16dc272a9, type: 3}
   targetLayer:
     serializedVersion: 2
@@ -273,7 +273,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackSfx: {fileID: 8300000, guid: 50e1c70719275e74aa6642c9c0ebae57, type: 3}
-  getHitSfx: {fileID: 8300000, guid: c83c425e89521644eb557f1419a30dff, type: 3}
+  getHitSfx: {fileID: 8300000, guid: 3c071c451fcadcb42aea2928f851de46, type: 3}
 --- !u!82 &-9098707425587284826
 AudioSource:
   m_ObjectHideFlags: 0

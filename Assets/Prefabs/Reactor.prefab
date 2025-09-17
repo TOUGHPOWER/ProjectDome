@@ -145,7 +145,7 @@ MonoBehaviour:
   onDeathDropObject: {fileID: 0}
   dieVFX: {fileID: 0}
   sceneLoader: {fileID: 0}
-  startingMaxHP: 20
+  startingMaxHP: 150
 --- !u!50 &8823555123370137697
 Rigidbody2D:
   serializedVersion: 4
@@ -574,9 +574,9 @@ MonoBehaviour:
   <shieldObj>k__BackingField: {fileID: 454436691347438734}
   currentUpgradeLevel: 0
   maxUpgradeLevel: 7
-  <upgradeCost>k__BackingField: 10
+  <upgradeCost>k__BackingField: 250
   <upgCostIncreaseModifier>k__BackingField: 2
-  upgGenMaxHPAmount: 150
+  upgGenMaxHPAmount: 200
   upgradeScaleModifier: 1.4
   upgShieldMaxHPAmount: 150
 --- !u!95 &2595998060162709331
@@ -1266,7 +1266,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3683683912510323591
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1307,7 +1307,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.68968594, g: 1, b: 0.6179246, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1573,7 +1573,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.11199951, y: -0.6009979}
+  m_AnchoredPosition: {x: -0.006000519, y: -0.6009979}
   m_SizeDelta: {x: -99.4705, y: -99.4618}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8213469840799960843

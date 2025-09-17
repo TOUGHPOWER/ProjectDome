@@ -4,6 +4,10 @@ using UnityEngine;
 
 public class EnergyBolt : MonoBehaviour
 {
+    private AudioSource audioSource;
+
+    [SerializeField] private AudioClip energyBoltShotSfx;
+
     [field:SerializeField] public float AttackRange {  get; private set; }
 
     [field: SerializeField] public float FireRate { get; private set; }
@@ -38,6 +42,7 @@ public class EnergyBolt : MonoBehaviour
             if (target != null)
             {
                 FireToTarget(target.transform);
+                audioSource.PlayOneShot(energyBoltShotSfx);
                 fireCooldown = FireRate; // reset cooldown
             }
         }

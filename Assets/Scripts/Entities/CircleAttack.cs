@@ -17,7 +17,14 @@ public class CircleAttack : MonoBehaviour
         
     }
 
-    
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Enemy"))
+        {
+            collision.GetComponent<BaseEnemy>().TakeDamage(damageValue);
+        }
+    }
 
-    
+
+
 }

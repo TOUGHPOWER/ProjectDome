@@ -68,23 +68,13 @@ public class DifficultyManager : MonoBehaviour
 
     private void UpdateDificulty()
     {
-        if(elapsedTimeMinutes == easyTimeframe.min)
+        UpdateDifficultyModifier();
+        if (spawnManager.spawnRate > 0)
         {
-            currentDifficulty = difficulties[0];
-
-        }
-        else if(elapsedTimeMinutes == mediumTimeframe.min)
-        {
-            currentDifficulty = difficulties[1];
-            UpdateDifficultyModifier();
             spawnManager.spawnRate -= secondsReduceEnemySpawn;
         }
-        else if (elapsedTimeMinutes == hardTimeframe.min)
-        {
-            currentDifficulty = difficulties[2];
-            UpdateDifficultyModifier();
-            spawnManager.spawnRate -= secondsReduceEnemySpawn;
-        }
+        
+        
     }
 
     private void UpdateDifficultyModifier()

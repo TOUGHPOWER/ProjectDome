@@ -2017,6 +2017,7 @@ GameObject:
   - component: {fileID: 5545319966184425308}
   - component: {fileID: 391377178457661857}
   - component: {fileID: 3769381544329268857}
+  - component: {fileID: 8871710492335943092}
   m_Layer: 5
   m_Name: PerkUI
   m_TagString: Untagged
@@ -2081,6 +2082,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <perkUIObj>k__BackingField: {fileID: 6900785244885112827}
+--- !u!114 &8871710492335943092
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6900785244885112827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e6c9701ac7796d4683638d1863bc429, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  showPerks: {fileID: 8300000, guid: fc8ba91beadb2404e95baf55a3d17398, type: 3}
 --- !u!1 &6933143973153224896
 GameObject:
   m_ObjectHideFlags: 0

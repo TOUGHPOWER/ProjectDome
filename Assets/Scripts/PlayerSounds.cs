@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerSounds : MonoBehaviour
 {
     private AudioSource audioSource;
-    [SerializeField] private AudioSource depositingSfx;
+    [SerializeField] private AudioClip depositingSfx;
 
     [SerializeField] private AudioClip getHitSfx;
 
@@ -24,7 +24,7 @@ public class PlayerSounds : MonoBehaviour
 
     public void PlayDepositSfx()
     {
-        audioSource.Play();
+        audioSource.PlayOneShot(depositingSfx);
         
     }
 

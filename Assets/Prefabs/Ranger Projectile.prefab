@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1131803937687897094}
   - component: {fileID: -5838847443576638814}
   - component: {fileID: 8736115915435756777}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Ranger Projectile
   m_TagString: EnemyProjectile
   m_Icon: {fileID: 0}
@@ -74,9 +74,9 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1980996689
   m_SortingLayer: 3
-  m_SortingOrder: 0
+  m_SortingOrder: 2
   m_Sprite: {fileID: -191607679, guid: 60d3fc24620a5b14b858ae93542d8e2f, type: 3}
-  m_Color: {r: 1, g: 0.3726415, b: 0.3726415, a: 1}
+  m_Color: {r: 1, g: 0.3160377, b: 0.3160377, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

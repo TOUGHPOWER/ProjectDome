@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 1980996689
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Sprite: {fileID: -191607679, guid: 60d3fc24620a5b14b858ae93542d8e2f, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5917c4c55db3f854098f89511353ee07, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -98,8 +98,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ec2e3ac720e5414889e9c0e75da4685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <Speed>k__BackingField: 5
-  <Damage>k__BackingField: 10
+  <Speed>k__BackingField: 7
+  <Damage>k__BackingField: 15
 --- !u!58 &-5838847443576638814
 CircleCollider2D:
   m_ObjectHideFlags: 0

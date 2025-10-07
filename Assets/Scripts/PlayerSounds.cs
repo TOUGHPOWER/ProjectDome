@@ -9,6 +9,8 @@ public class PlayerSounds : MonoBehaviour
 
     [SerializeField] private AudioClip getHitSfx;
 
+    [SerializeField] private AudioClip pickUpSfx;
+
 
     // Start is called before the first frame update
     void Start()
@@ -38,6 +40,13 @@ public class PlayerSounds : MonoBehaviour
         RandomizePitch();
         audioSource.PlayOneShot(getHitSfx);
         
+    }
+
+    public void PlayPickUpSfx()
+    {
+        RandomizePitch();
+        audioSource.PlayOneShot(pickUpSfx);
+
     }
 
     private void RandomizePitch()

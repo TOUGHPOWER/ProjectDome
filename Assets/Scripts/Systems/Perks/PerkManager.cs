@@ -41,7 +41,7 @@ public class PerkManager : MonoBehaviour
             perkUI.UnshowPerkUI();
         }
 
-        if (newPerk.name == "UnlockAttack" )
+        if (newPerk.perkName == "Unlock Energy Bolt" || newPerk.perkName == "Unlock Energy Orbs" || newPerk.perkName == "Lens 2.0")
         {
             playerPerkPool.Remove(newPerk);
         }

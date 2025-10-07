@@ -5,7 +5,7 @@ using UnityEngine;
 public class Currency : MonoBehaviour
 {
     [SerializeField] PlayerInfo playerInfo;
-    private PickableSounds pickableSounds;
+    private PlayerSounds pickableSounds;
     [SerializeField] Currencies currencyType;
     [SerializeField] Sprite currencyObjectSprite;
     [SerializeField] int minValue;
@@ -15,7 +15,7 @@ public class Currency : MonoBehaviour
     void Start()
     {
        playerInfo = FindAnyObjectByType<PlayerInfo>();
-       pickableSounds = GetComponent<PickableSounds>();
+       pickableSounds = playerInfo.GetComponent<PlayerSounds>();
     }
 
     // Update is called once per frame

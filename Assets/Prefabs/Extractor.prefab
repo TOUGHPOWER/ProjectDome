@@ -83,7 +83,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1187792961
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 1
   m_Sprite: {fileID: -1815771373, guid: 60d3fc24620a5b14b858ae93542d8e2f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -190,9 +190,9 @@ MonoBehaviour:
   dieVFX: {fileID: 0}
   sceneLoader: {fileID: 0}
   lastCurrentHealth: 0
-  <BuildingMaxHP>k__BackingField: 40
+  <BuildingMaxHP>k__BackingField: 100
   <currentHPPercentage>k__BackingField: 0
-  <BuildCost>k__BackingField: 10
+  <BuildCost>k__BackingField: 100
   <BaseRepairCost>k__BackingField: 30
   <RepairCost>k__BackingField: 0
   <CurrentAmountDeposited>k__BackingField: 0
@@ -206,7 +206,9 @@ MonoBehaviour:
   currentBuildingSprite: {fileID: 0}
   builtSprite: {fileID: 1604552547, guid: de12ccfc1c9dd1643a78641ad00ff2f7, type: 3}
   destroyedSprite: {fileID: 0}
-  notShieldedColor: {r: 1, g: 0.28490567, b: 0.28490567, a: 1}
+  slotNotShieldedColor: {r: 0.5294118, g: 0, b: 0, a: 1}
+  invisibleColor: {r: 1, g: 1, b: 1, a: 0}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!95 &4932461617073009122
 Animator:
   serializedVersion: 5
@@ -240,7 +242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98d61f7405f2c7f4d9ee52dc0f22c7ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  amountEnergyPerRegen: 5
+  amountEnergyPerRegen: 15
   secondsToRegen: 3
 --- !u!114 &6022223622929424116
 MonoBehaviour:
@@ -798,6 +800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingCostText: {fileID: 584852904318606953}
+  depositingText: {fileID: 0}
   buildingCostObj: {fileID: 6224445254125356317}
   statusIcon: {fileID: 4709593699745030609}
   repairIcon: {fileID: 21300000, guid: 1b591f2706bc27d43be79846fd75274f, type: 3}
@@ -875,7 +878,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1187792961
-  m_SortingLayer: 2
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: -981793016, guid: 392dbd9a323d1fb43a48fd2aa4e80c94, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -895,7 +898,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8146787440499614232}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:

@@ -25,6 +25,7 @@ public class TeslaTurret : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         isActive = false;
         lineRenderer = GetComponent<LineRenderer>();
         lineRenderer.enabled = false;

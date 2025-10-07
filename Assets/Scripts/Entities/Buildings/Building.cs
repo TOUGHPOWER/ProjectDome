@@ -34,7 +34,9 @@ public class Building : Entity
     [SerializeField] private Sprite currentBuildingSprite;
     [SerializeField] private Sprite builtSprite;
     [SerializeField] private Sprite destroyedSprite;
-    [SerializeField] private Color notShieldedColor;
+    [SerializeField] private Color slotNotShieldedColor;
+    [SerializeField] private Color invisibleColor;
+    [SerializeField] private Color normalColor;
 
     // Start is called before the first frame update
     void Start()
@@ -51,7 +53,9 @@ public class Building : Entity
 
         if (!isShielded)
         {
-            buildingSlot.GetComponent<SpriteRenderer>().color = notShieldedColor;
+            buildingSlot.GetComponent<SpriteRenderer>().color = slotNotShieldedColor;
+            GetComponent<SpriteRenderer>().color = invisibleColor;
+            GetComponent<Collider2D>().enabled = false;
         }
 
         UpdateRepairCost();
@@ -97,7 +101,12 @@ public class Building : Entity
             
             if (PlayerInBuilding && !playerInfo.isDepositing && playerInfo.canDeposit)
             {
-                StartCoroutine(playerInfo.Depositing(this));
+                playerInfo.playerWorldUI.ShowDepositText();
+                if (Input.GetButton("Jump"))
+                {
+                    StartCoroutine(playerInfo.Depositing(this));
+                }
+                
             }
 
             buildingSlot.GetComponent<SpriteRenderer>().color = Color.white;
@@ -137,10 +146,13 @@ public class Building : Entity
     public void Build()
     {
         IsBuilt = true;
+        GetComponent<Collider2D>().enabled = true;
         buildingSounds.PlayBuildSfx();
         SetupHealthValues(BuildingMaxHP);
+        FullHPHeal();
         lastCurrentHealth = CurrentHealth;
         currentBuildingSprite = builtSprite;
+        GetComponent<SpriteRenderer>().color = normalColor;
         buildingSR.sprite = builtSprite;
         gameObject.AddComponent<Target>();
 

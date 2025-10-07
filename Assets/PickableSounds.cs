@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PickableSounds : MonoBehaviour
 {
-    private AudioSource audioSource;
+    [SerializeField] AudioSource audioSource;
 
     [SerializeField] private AudioClip pickUpSfx;
 

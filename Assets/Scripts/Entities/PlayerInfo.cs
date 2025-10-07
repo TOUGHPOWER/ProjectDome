@@ -1,3 +1,4 @@
+using Cinemachine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,6 +9,8 @@ public class PlayerInfo : Entity
     private float currentHP => CurrentHealth;
     private float maxHP => MaxHealth;
 
+    [field: SerializeField] public float baseCameraOrthoSize;
+    
     [field: SerializeField] public int BaseMaxHealth { get; set; }
 
     [field:SerializeField] public int MaxNumEnergy { get; set; }
@@ -23,6 +26,13 @@ public class PlayerInfo : Entity
     [field: SerializeField] public bool isDepositing { get; set; }
     [field: SerializeField] public bool canDeposit { get; set; }
 
+    public PlayerWorldUI playerWorldUI;
+
+
+    private void Awake()
+    {
+        
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -30,6 +40,9 @@ public class PlayerInfo : Entity
         SetupHealthValues(BaseMaxHealth);
         canDeposit = true;
         StartCoroutine(HpRegen());
+
+        GetComponentInChildren<CinemachineVirtualCamera>().m_Lens.OrthographicSize = baseCameraOrthoSize;
+        playerWorldUI = GetComponentInChildren<PlayerWorldUI>();
     }
 
     // Update is called once per frame
@@ -52,14 +65,24 @@ public class PlayerInfo : Entity
         isDepositing = true;
         StopCoroutine(HpRegen());
         print("Stop Healing");
-        while (canDeposit && targetBuilding.PlayerInBuilding)
+
+        
+        while (Input.GetButton("Jump") && targetBuilding.PlayerInBuilding)
         {
             if (CurrentNumEnergy <= 0)
             {
                 break;
             }
 
-            
+            if (Input.GetButtonUp("Jump"))
+            {
+                playerWorldUI.UnShowDepositText();
+                break;
+            }
+
+
+
+
             // Check if enough has been deposited
             if (targetBuilding.IsBuilt)
             {
@@ -72,6 +95,7 @@ public class PlayerInfo : Entity
                     {
                         targetBuilding.GetComponent<BuildingSounds>().PlayRepairSfx();
                         targetBuilding.FullHPHeal();
+                        targetBuilding.GetComponentInChildren<Shield>().EnableEntity();
                         targetBuilding.CurrentAmountDeposited = 0;
                         if (!reactor.shieldObj.activeInHierarchy)
                         {
@@ -102,20 +126,20 @@ public class PlayerInfo : Entity
                         targetBuilding.needsRepairs = false;
                         break;
                     }
-                    
-                    
+
+
                 }
             }
             else if (!targetBuilding.IsBuilt)
             {
                 DepositEnergy(targetBuilding);
-                if(targetBuilding.CurrentAmountDeposited >= targetBuilding.BuildCost)
+                if (targetBuilding.CurrentAmountDeposited >= targetBuilding.BuildCost)
                 {
                     targetBuilding.Build();
                     targetBuilding.CurrentAmountDeposited = 0;
                     break;
                 }
-                
+
             }
 
             yield return new WaitForSeconds(DespositRate);
@@ -152,6 +176,7 @@ public class PlayerInfo : Entity
         print("Stop Deposit");
         StopCoroutine(Depositing(thebuilding));
         StartCoroutine(HpRegen());
+        playerWorldUI.UnShowDepositText();
         
     }
 

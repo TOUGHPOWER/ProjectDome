@@ -95,6 +95,7 @@ public abstract class Entity: MonoBehaviour
                 break;
             case EntityType.Shield:
                 gameObject.SetActive(false);
+                CurrentHealth = 0;
                 break;
             case EntityType.Reactor:
                 gameObject.SetActive(false);
@@ -114,6 +115,7 @@ public abstract class Entity: MonoBehaviour
                 break;
             case EntityType.Shield:
                 SetupHealthValues(MaxHealth);
+                FullHPHeal();
                 break;
             case EntityType.Reactor:
                 SetupHealthValues(MaxHealth);

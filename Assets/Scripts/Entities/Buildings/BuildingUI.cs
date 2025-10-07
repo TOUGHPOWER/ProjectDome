@@ -9,6 +9,7 @@ public class BuildingUI : MonoBehaviour
     private Building parentBuilding;
 
     [SerializeField] TextMeshProUGUI buildingCostText;
+    [SerializeField] TextMeshProUGUI depositingText;
     [SerializeField] GameObject buildingCostObj;
     [SerializeField] Image statusIcon;
     [SerializeField] Sprite repairIcon;
@@ -21,6 +22,7 @@ public class BuildingUI : MonoBehaviour
     {
         parentBuilding = GetComponentInParent<Building>();
         buildingCostText = GetComponentInChildren<TextMeshProUGUI>();
+
     }
 
     // Update is called once per frame
@@ -92,5 +94,10 @@ public class BuildingUI : MonoBehaviour
             statusIcon.gameObject.SetActive(true);
             statusIcon.sprite = upgradeIcon;
         }
+    }
+
+    public void ShowDepositingText(bool showStatus)
+    {
+        depositingText.gameObject.SetActive(showStatus);
     }
 }

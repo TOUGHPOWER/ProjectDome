@@ -58,7 +58,11 @@ public class Reactor : MonoBehaviour
         shield.IncreaseMaxHP(upgShieldMaxHPAmount);
 
         //Upgrade Shield Radius/Scale
-        shield.transform.localScale = new Vector2 (shield.transform.localScale.x*upgradeScaleModifier, shield.transform.localScale.y * upgradeScaleModifier);
+        if (currentUpgradeLevel <= 3)
+        {
+            shield.transform.localScale = new Vector2(shield.transform.localScale.x * upgradeScaleModifier, shield.transform.localScale.y * upgradeScaleModifier);
+        }
+        
 
         //Grants Player Upgrade
         //Make upgrade menu appear

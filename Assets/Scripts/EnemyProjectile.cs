@@ -68,6 +68,7 @@ public class EnemyProjectile : MonoBehaviour
             Shield shieldHit = other.GetComponent<Shield>();
 
             shieldHit.TakeDamage(damage);
+            Destroy(gameObject);
         }
     }
 }

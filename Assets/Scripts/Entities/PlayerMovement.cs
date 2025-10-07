@@ -35,9 +35,9 @@ public class PlayerMovement : MonoBehaviour
         playerRb.velocity = moveDirection;
     }
 
-    public void IncreasePlayerSpeed(float amountToIncreaseMultiplier)
+    public void IncreasePlayerSpeed(float amountToIncrease)
     {
-        speedMultiplier += amountToIncreaseMultiplier;
+        baseSpeed += amountToIncrease;
     }
 
 }

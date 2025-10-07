@@ -15,4 +15,4 @@ MonoBehaviour:
   perkName: New Processor
   description: Faster Despositing and Interactions
   icon: {fileID: 21300000, guid: a696986fc74a07a4fb698ad7428db67e, type: 3}
-  secondsToRemove: 0.3
+  secondsToRemove: 0.05

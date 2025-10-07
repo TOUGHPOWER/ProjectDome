@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3470f1aadb9c3224d8de5326a7816424, type: 3}
   m_Name: UnlockEnergyBolt
   m_EditorClassIdentifier: 
-  perkName: Energy Bolt
+  perkName: Unlock Energy Bolt
   description: Shoots an energy bolt directly to the target
   icon: {fileID: 21300000, guid: ee848e6c9636c6c4bac5828b14038b37, type: 3}
   attackNameToUnlock: EnergyBolt

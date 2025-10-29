@@ -1,16 +1,22 @@
+using NavMeshPlus;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 using UnityEngine.AI;
-using NavMeshPlus;
-using System.IO;
-using System;
+using UnityEngine.Events;
 
 public class BaseEnemy : Entity
 {
     
     [field:SerializeField] public int StartingMaxHealth { get; set; }
     [field: SerializeField] public int Damage { get; set; }
+
+    [field: SerializeField] public int getKilledPlayerXpReward { get; set; }
+
+    public UnityEvent OnDeath;
+
 
     [Header("AI")]
     
@@ -129,5 +135,12 @@ public class BaseEnemy : Entity
         }
     }
 
-    
+    public void Die()
+    {
+        FindObjectOfType<PlayerXp>().AddPlayerXp(getKilledPlayerXpReward);
+        Destroy(this.gameObject);
+    }
+
+   
+
 }

@@ -330,6 +330,7 @@ GameObject:
   - component: {fileID: 164160262833702236}
   - component: {fileID: 4078221435017316436}
   - component: {fileID: 5063588030726814482}
+  - component: {fileID: 4500591316010366068}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -538,8 +539,9 @@ MonoBehaviour:
   onDeathDropObject: {fileID: 0}
   dieVFX: {fileID: 0}
   sceneLoader: {fileID: 0}
-  baseCameraOrthoSize: 0
+  baseCameraOrthoSize: 7
   <BaseMaxHealth>k__BackingField: 50
+  <CurrentXpAmount>k__BackingField: 0
   <MaxNumEnergy>k__BackingField: 0
   <CurrentNumEnergy>k__BackingField: 15
   <MaxNumScrap>k__BackingField: 0
@@ -674,6 +676,20 @@ MonoBehaviour:
   depositingSfx: {fileID: 8300000, guid: 5401f38fde0edfd4fa2ee0ae04e2a2fc, type: 3}
   getHitSfx: {fileID: 8300000, guid: 55c8c7b9a64c3554d96f2f9167afa377, type: 3}
   pickUpSfx: {fileID: 8300000, guid: efaf66bea4da5834e86bc5b74664d919, type: 3}
+--- !u!114 &4500591316010366068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2182121665743001553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50fbbe32c2f12ea48b28bec2e98b220c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <playerXp>k__BackingField: 0
+  <maxPlayerXp>k__BackingField: 0
 --- !u!1 &2513294982085134701
 GameObject:
   m_ObjectHideFlags: 0
@@ -1850,7 +1866,7 @@ MonoBehaviour:
   m_Follow: {fileID: 160217481431114969}
   m_Lens:
     FieldOfView: 60
-    OrthographicSize: 6
+    OrthographicSize: 7
     NearClipPlane: -0.01
     FarClipPlane: 1000
     Dutch: 0
@@ -2052,7 +2068,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 7
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2

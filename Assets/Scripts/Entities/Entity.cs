@@ -35,7 +35,7 @@ public abstract class Entity: MonoBehaviour
         if (CurrentHealth <= 0) 
         {
 
-            Die();
+            EntityDie();
             
         }
     }
@@ -54,7 +54,7 @@ public abstract class Entity: MonoBehaviour
     {
         if ((MaxHealth - amountToReduce) <= 0)
         {
-            Die();
+            EntityDie();
         }
         else
         {
@@ -124,7 +124,7 @@ public abstract class Entity: MonoBehaviour
         }
     }
 
-    public void Die()
+    public void EntityDie()
     {
         if (!(entityType == EntityType.Building || entityType == EntityType.Reactor || entityType == EntityType.Shield || entityType == EntityType.Player))
         {
@@ -138,7 +138,7 @@ public abstract class Entity: MonoBehaviour
         switch (entityType)
         {
             case EntityType.Enemy:
-                Destroy(gameObject);
+                GetComponent<BaseEnemy>().Invoke("OnDeath",0f);
                 break;
             case EntityType.Player:
                 sceneLoader.LoadLoseScene();

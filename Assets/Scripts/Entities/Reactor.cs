@@ -48,7 +48,7 @@ public class Reactor : MonoBehaviour
         }
         else
         {
-            perkUI.ShowPerks();
+            perkUI.ShowPerks("reactor");
         }
 
             //Increase Generator Max HP and Heal to Max

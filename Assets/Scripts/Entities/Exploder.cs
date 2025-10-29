@@ -37,7 +37,7 @@ public class Exploder : MonoBehaviour
             
             print($"Touched:{collision.gameObject.name}");
 
-            enemyScript.Die();
+            enemyScript.EntityDie();
 
         }
         else if (collision.gameObject.CompareTag("Reactor") || collision.gameObject.CompareTag("Building"))
@@ -46,7 +46,7 @@ public class Exploder : MonoBehaviour
             if (buildingTouched.IsBuilt)
             {
                 buildingTouched.TakeDamage(enemyScript.Damage);
-                enemyScript.Die();
+                enemyScript.EntityDie();
             }
 
         }
@@ -54,7 +54,7 @@ public class Exploder : MonoBehaviour
         {
             collision.gameObject.GetComponent<Shield>().TakeDamage(enemyScript.Damage);
             print($"Touched:{collision.gameObject.name}");
-            enemyScript.Die();
+            enemyScript.EntityDie();
         }
         
     }

@@ -36,7 +36,7 @@ public class PerkManager : MonoBehaviour
         newPerk.Apply(playerInfo);
         activePlayerPerks.Add(newPerk);
 
-        if (perkUI.perkUIObj.activeInHierarchy)
+        if (perkUI.ReactorPerkUIObj.activeInHierarchy)
         {
             perkUI.UnshowPerkUI();
         }

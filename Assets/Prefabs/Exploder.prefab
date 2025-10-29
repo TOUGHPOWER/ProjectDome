@@ -79,7 +79,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1383060971
-  m_SortingLayer: 1
+  m_SortingLayer: 2
   m_SortingOrder: 10
   m_Sprite: {fileID: 202131929, guid: 6318bad467e2bd349a3dbb68a19ea6bd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -220,6 +220,22 @@ MonoBehaviour:
   sceneLoader: {fileID: 0}
   <StartingMaxHealth>k__BackingField: 5
   <Damage>k__BackingField: 10
+  <getKilledPlayerXpReward>k__BackingField: 0
+  OnDeath:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9037546337023350592}
+        m_TargetAssemblyTypeName: BaseEnemy, Assembly-CSharp
+        m_MethodName: Die
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   targetPreferences: 03000000020000000100000000000000
   <Agent>k__BackingField: {fileID: 0}
   <currentTarget>k__BackingField: {fileID: 0}

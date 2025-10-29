@@ -12,7 +12,7 @@ public class PlayerInfo : Entity
     [field: SerializeField] public float baseCameraOrthoSize;
     
     [field: SerializeField] public int BaseMaxHealth { get; set; }
-
+    [field: SerializeField] public int CurrentXpAmount { get; set; }
     [field:SerializeField] public int MaxNumEnergy { get; set; }
     [field: SerializeField] public int CurrentNumEnergy { get; set; }
     [field: SerializeField] public int MaxNumScrap { get; set; }

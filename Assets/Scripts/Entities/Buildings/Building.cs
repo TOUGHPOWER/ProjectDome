@@ -74,6 +74,8 @@ public class Building : Entity
                         //Display Destroyed Sprite
                         currentBuildingSprite = destroyedSprite;
                         buildingSR.sprite = destroyedSprite;
+                        // Enemies stop choosing this building until it's rebuilt
+                        GetComponent<Target>().enabled = false;
                         Debug.Log("I was destroyed");
                     }
                     else if (CurrentHealth < MaxHealth)
@@ -151,16 +153,24 @@ public class Building : Entity
         lastCurrentHealth = CurrentHealth;
         currentBuildingSprite = builtSprite;
         buildingSR.sprite = builtSprite;
-        gameObject.AddComponent<Target>();
+        // Reuse this building's Target, adding one only the first time it's built
+        Target target = GetComponent<Target>();
+        if (target == null)
+        {
+            target = gameObject.AddComponent<Target>();
+        }
 
         if(BuildingType == BuildingTypes.Reactor)
         {
-            gameObject.GetComponent<Target>().targetType = EntityType.Reactor;
+            target.targetType = EntityType.Reactor;
         }
         else
         {
-            gameObject.GetComponent<Target>().targetType = EntityType.Building;
+            target.targetType = EntityType.Building;
         }
+
+        // Enemies can choose this building again (it's turned off when destroyed)
+        target.enabled = true;
 
         if(BuildingType == BuildingTypes.Extractor)
         {

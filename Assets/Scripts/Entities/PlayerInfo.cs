@@ -75,9 +75,10 @@ public class PlayerInfo : Entity
                     {
                         targetBuilding.FullHPHeal();
                         targetBuilding.CurrentAmountDeposited = 0;
+                        // EnableEntity turns the shield on AND refills its HP
                         if (!reactor.shieldObj.activeInHierarchy)
                         {
-                            reactor.shieldObj.SetActive(true);
+                            reactor.shieldObj.GetComponent<Shield>().EnableEntity();
                         }
                         targetBuilding.needsRepairs = false;
                         break;
@@ -86,9 +87,10 @@ public class PlayerInfo : Entity
                     {
                         reactor.Upgrade();
                         targetBuilding.CurrentAmountDeposited = 0;
+                        // EnableEntity turns the shield on AND refills its HP
                         if (!reactor.shieldObj.activeInHierarchy)
                         {
-                            reactor.shieldObj.SetActive(true);
+                            reactor.shieldObj.GetComponent<Shield>().EnableEntity();
                         }
                         break;
                     }

@@ -95,8 +95,8 @@ public class BaseEnemy : Entity
 
         foreach (EntityType type in targetPreferences)
         {
-            Target[] candidates = GameObject.FindObjectsOfType<Target>();
-            foreach (Target candidate in candidates)
+            // Only active targets are in this list (destroyed buildings are removed)
+            foreach (Target candidate in Target.All)
             {
                 if (candidate.targetType != type) continue;
 

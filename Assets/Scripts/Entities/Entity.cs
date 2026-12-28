@@ -20,11 +20,16 @@ public abstract class Entity: MonoBehaviour
     [SerializeField] private GameObject onDeathDropObject;
     [SerializeField] private GameObject dieVFX;
     [SerializeField] private SceneLoader sceneLoader;
-    private void Start()
+    // Shared setup for every entity. Subclasses must call base.Start()
+    // in their own Start(), otherwise Unity only runs the subclass version.
+    protected virtual void Start()
     {
-        entAnimator = GetComponent<Animator>();
+        // Keep the Animator / SceneLoader set in the Inspector, or find one if empty
+        if (entAnimator == null) entAnimator = GetComponent<Animator>();
+        if (sceneLoader == null) sceneLoader = FindAnyObjectByType<SceneLoader>();
+
+        // Where the entity starts is where it respawns
         RespawnLocation = transform.position;
-        sceneLoader = FindAnyObjectByType<SceneLoader>();
     }
 
     public virtual void TakeDamage(int amountToReduceHP)

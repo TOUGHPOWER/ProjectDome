@@ -4,35 +4,35 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
+    // Movement speed in units per second
     [SerializeField] float baseSpeed;
+
+    // Multiplies baseSpeed (for example from perks). 1 = normal speed
     [SerializeField] float speedMultiplier;
+
+    // The player's Rigidbody2D, used to move with physics
     [SerializeField] Rigidbody2D playerRb;
-    // Start is called before the first frame update
+
+    // Finds the player's Rigidbody2D
     void Start()
     {
-        //Assign Player Rigidbody
         playerRb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Physics movement runs in FixedUpdate
     private void FixedUpdate()
     {
         MovePlayer();
     }
 
-    private void MovePlayer() 
+    // Moves the player from the keyboard/controller input
+    private void MovePlayer()
     {
-        float horizontalInput = Input.GetAxisRaw("Horizontal");
-        float verticalInput = Input.GetAxisRaw("Vertical");
-        baseSpeed = baseSpeed * speedMultiplier;
-        Vector2 moveDirection = new Vector2((horizontalInput * baseSpeed) * Time.deltaTime, (verticalInput * baseSpeed) * Time.deltaTime);
+        // Normalized so moving diagonally isn't faster than straight
+        Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
 
-        playerRb.velocity = moveDirection;
+        // Velocity is already per second, so no Time.deltaTime here
+        playerRb.velocity = input * baseSpeed * speedMultiplier;
     }
 
 

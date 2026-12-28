@@ -36,8 +36,9 @@ public class Building : Entity
     [SerializeField] private Color notShieldedColor;
 
     // Start is called before the first frame update
-    void Start()
+    protected override void Start()
     {
+        base.Start(); // runs the shared Entity setup first (respawn point, animator, scene loader)
         playerInfo = FindObjectOfType<PlayerInfo>();
         buildingSR = gameObject.GetComponent<SpriteRenderer>();
         buildingSR.sprite = currentBuildingSprite;

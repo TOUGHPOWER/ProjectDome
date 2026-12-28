@@ -33,8 +33,9 @@ public class BaseEnemy : Entity
         Agent = GetComponent<NavMeshAgent>();
     }
     // Start is called before the first frame update
-    void Start()
+    protected override void Start()
     {
+        base.Start(); // runs the shared Entity setup first (respawn point, animator, scene loader)
         
         Agent.updateRotation = false;
         Agent.updateUpAxis = false;

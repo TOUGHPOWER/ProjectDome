@@ -64,6 +64,20 @@ public class Building : Entity
     // The building slot's SpriteRenderer, looked up once in Start
     private SpriteRenderer buildingSlotSR;
 
+    // The Reactor script, only set on the Reactor (looked up once in Start)
+    private Reactor reactor;
+
+    // Energy needed for the next build, repair or upgrade (0 = nothing to pay)
+    public int CurrentCost
+    {
+        get
+        {
+            if (!IsBuilt) return BuildCost;
+            if (needsRepairs) return RepairCost;
+            return reactor != null ? reactor.upgradeCost : 0;
+        }
+    }
+
     // Finds references, builds the Reactor straight away, and colors slots outside the shield
     protected override void Start()
     {
@@ -72,6 +86,7 @@ public class Building : Entity
         buildingSR = gameObject.GetComponent<SpriteRenderer>();
         buildingSR.sprite = currentBuildingSprite;
         buildingSlotSR = buildingSlot.GetComponent<SpriteRenderer>();
+        reactor = GetComponent<Reactor>();
         if (BuildingType == BuildingTypes.Reactor)
         {
             isShielded = true;
@@ -86,7 +101,7 @@ public class Building : Entity
         UpdateRepairCost();
     }
 
-    // Inside the shield: reacts to health changes and starts depositing when the player is here
+    // Inside the shield: reacts to health changes and deposits while the player holds Space here
     void Update()
     {
         if (!isShielded) return;
@@ -112,10 +127,10 @@ public class Building : Entity
             }
         }
 
-        // Start depositing only if the player is here and this building can use energy
-        if (PlayerInBuilding && NeedsEnergy() && !playerInfo.isDepositing && playerInfo.canDeposit)
+        // Deposit only while the player is here and holding Space
+        if (PlayerInBuilding && Input.GetKey(KeyCode.Space))
         {
-            playerInfo.StartDepositing(this);
+            playerInfo.Deposit(this);
         }
 
         buildingSlotSR.color = Color.white;
@@ -154,13 +169,34 @@ public class Building : Entity
         RepairCost = Mathf.RoundToInt(BaseRepairCost * repairCostMultiplier);
     }
 
-    // True if this building can still use energy:
-    // it isn't built yet, it's damaged, or it's the Reactor (upgrades)
-    public bool NeedsEnergy()
+    // Adds 1 energy and applies the build, repair or upgrade once fully paid
+    public void ReceiveEnergy()
     {
-        if (!IsBuilt) return true;
-        if (needsRepairs) return true;
-        return BuildingType == BuildingTypes.Reactor;
+        CurrentAmountDeposited++;
+        if (CurrentAmountDeposited < CurrentCost) return;
+        CurrentAmountDeposited = 0;
+
+        if (!IsBuilt)
+        {
+            Build();
+            return;
+        }
+
+        if (needsRepairs)
+        {
+            FullHPHeal();
+            needsRepairs = false;
+        }
+        else
+        {
+            reactor.Upgrade(); // a healthy building only has a cost if it's the Reactor
+        }
+
+        // Repairing or upgrading the Reactor turns the shield back on and refills its HP
+        if (reactor != null && !reactor.shieldObj.activeInHierarchy)
+        {
+            reactor.shieldObj.GetComponent<Shield>().EnableEntity();
+        }
     }
 
     // Builds (or rebuilds) the building: full health, built sprite, and enemies can target it
@@ -169,6 +205,7 @@ public class Building : Entity
         IsBuilt = true;
         SetupHealthValues(BuildingMaxHP);
         lastCurrentHealth = CurrentHealth;
+        UpdateRepairCost(); // full health again, so clear any old "needs repairs"
         currentBuildingSprite = builtSprite;
         buildingSR.sprite = builtSprite;
 

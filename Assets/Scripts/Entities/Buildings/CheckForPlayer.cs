@@ -21,13 +21,12 @@ public class CheckForPlayer : MonoBehaviour
         }
     }
 
-    // Player left: stop depositing into this building
+    // Player left: the building stops taking energy
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
             parentBuilding.PlayerInBuilding = false;
-            parentBuilding.playerInfo.DisableDepositing();
         }
     }
 }

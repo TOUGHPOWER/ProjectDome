@@ -95,9 +95,10 @@ public class Building : Entity
             }
 
             
-            if (PlayerInBuilding && !playerInfo.isDepositing && playerInfo.canDeposit)
+            // Start depositing only if the player is here and this building can use energy
+            if (PlayerInBuilding && NeedsEnergy() && !playerInfo.isDepositing && playerInfo.canDeposit)
             {
-                StartCoroutine(playerInfo.Depositing(this));
+                playerInfo.StartDepositing(this);
             }
 
             buildingSlot.GetComponent<SpriteRenderer>().color = Color.white;
@@ -133,6 +134,15 @@ public class Building : Entity
     }
 
     
+
+    // True if this building can still use energy:
+    // it isn't built yet, it's damaged, or it's the Reactor (upgrades)
+    public bool NeedsEnergy()
+    {
+        if (!IsBuilt) return true;
+        if (needsRepairs) return true;
+        return BuildingType == BuildingTypes.Reactor;
+    }
 
     public void Build()
     {

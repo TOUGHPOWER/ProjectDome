@@ -26,9 +26,9 @@ public class CheckForPlayer : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
+            // Player left: stop depositing into this building
             parentBuilding.PlayerInBuilding = false;
-            parentBuilding.playerInfo.DisableDepositing(parentBuilding);
-            parentBuilding.playerInfo.canDeposit = true;
+            parentBuilding.playerInfo.DisableDepositing();
 
         }
     }

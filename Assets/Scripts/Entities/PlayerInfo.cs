@@ -40,13 +40,23 @@ public class PlayerInfo : Entity
 
     }
 
+    // Starts depositing into a building. The player runs the coroutine
+    // (not the building), so DisableDepositing can really stop it.
+    public void StartDepositing(Building targetBuilding)
+    {
+        StartCoroutine(Depositing(targetBuilding));
+    }
+
+    // Moves 1 energy into the building every despositRate seconds
+    // until it's built, repaired or upgraded, or the player leaves
     public IEnumerator Depositing(Building targetBuilding)
     {
         isDepositing = true;
 
         while (canDeposit && targetBuilding.PlayerInBuilding)
         {
-            if (CurrentNumEnergy <= 0)
+            // Stop if out of energy or the building doesn't need any more
+            if (CurrentNumEnergy <= 0 || !targetBuilding.NeedsEnergy())
             {
                 break;
             }
@@ -105,13 +115,13 @@ public class PlayerInfo : Entity
         isDepositing = false;
     }
 
-    public void DisableDepositing(Building thebuilding)
+    // Stops depositing when the player leaves a building,
+    // and gets ready to deposit at the next one
+    public void DisableDepositing()
     {
-        print("hello");
-        canDeposit = false;
-        print("Stop Deposit");
-        StopAllCoroutines();
-        
+        StopAllCoroutines();  // stops Depositing (the player owns it now)
+        isDepositing = false; // the stopped coroutine never reaches this line itself
+        canDeposit = true;    // the next building can start depositing straight away
     }
 
     public void AddEnergy(int amountToAdd)

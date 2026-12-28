@@ -1,8 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+// Loads the game's scenes (used by buttons and by the win/lose logic)
 public class SceneLoader : MonoBehaviour
 {
     // Loads the game scene

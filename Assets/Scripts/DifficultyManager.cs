@@ -1,8 +1,6 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// Raises the difficulty over time and scales new enemies to match
 public class DifficultyManager : MonoBehaviour
 {
     // How much enemy stats are multiplied by (1 = normal strength)
@@ -37,8 +35,6 @@ public class DifficultyManager : MonoBehaviour
     public int elapsedTimeHours { private set; get; }
     public int elapsedTimeMinutes { private set; get; }
     public int elapsedTimeSeconds { private set; get; }
-
-    [SerializeField] List<GameObject> enemyPrefabs;
 
 
     // Starts the timer at 0 on the first difficulty

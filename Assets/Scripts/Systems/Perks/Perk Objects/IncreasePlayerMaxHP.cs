@@ -1,23 +1,13 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// Perk that raises the player's max HP (and heals to full)
 [CreateAssetMenu(menuName = "ScriptableObject/Perks/IncreasedPlayerMaxHp")]
 public class IncreasePlayerMaxHP : Perk
 {
+    // Max HP added
     public int addAmountMaxHP;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Raises the player's max HP
     public override void Apply(PlayerInfo player, Building building = null)
     {
         player.IncreaseMaxHP(addAmountMaxHP);

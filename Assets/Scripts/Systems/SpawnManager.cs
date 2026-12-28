@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Spawns enemies at random spawners on a timer
 public class SpawnManager : MonoBehaviour
 {
     // Scales each new enemy to the current difficulty

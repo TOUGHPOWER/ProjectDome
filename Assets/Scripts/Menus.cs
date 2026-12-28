@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// The pause menu
 public class Menus : MonoBehaviour
 {
     // Pause menu panel, shown while the game is paused

@@ -1,12 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
+// Kinds of buildings
 public enum BuildingTypes
 {
     House,
     Extractor,
     Turrets,
     Reactor,
-
 }

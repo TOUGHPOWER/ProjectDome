@@ -1,23 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// The player's attack orbs. Enemies read the damage when they touch one.
 public class CircleAttack : MonoBehaviour
 {
+    // Damage dealt to an enemy on hit
     [field:SerializeField] public int damageValue { get; private set; }
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    
-
-    
 }

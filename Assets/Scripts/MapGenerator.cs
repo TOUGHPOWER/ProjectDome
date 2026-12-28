@@ -1,32 +1,26 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using NavMeshPlus;
-using UnityEngine.AI;
 using NavMeshPlus.Components;
 
+// Places random props on the ground tilemap, then builds the NavMesh around them
 public class MapGenerator : MonoBehaviour
 {
     [SerializeField] Tilemap groundTilemap;            // Reference to the ground Tilemap
     [SerializeField] GameObject[] props;               // Array of props to spawn
     [SerializeField] int numberOfProps = 20;           // Number of props to spawn
     [SerializeField] float minDistance = 3f;         // Minimum distance between props
-    [SerializeField] NavMeshSurface navMeshSurface;
+    [SerializeField] NavMeshSurface navMeshSurface;    // NavMesh rebuilt after the props are placed
     private List<Vector3> occupiedPositions = new List<Vector3>(); // Stores placed prop positions
 
-    private void Awake()
-    {
-        
-        
-    }
-
+    // Places the props, then builds the NavMesh so enemies walk around them
     private void Start()
     {
         SpawnProps(); // Run the spawning logic at the start
         navMeshSurface.BuildNavMesh();
     }
 
+    // Tries random ground tiles until enough props are placed (or too many attempts fail)
     void SpawnProps()
     {
         BoundsInt bounds = groundTilemap.cellBounds; // Get tilemap bounds

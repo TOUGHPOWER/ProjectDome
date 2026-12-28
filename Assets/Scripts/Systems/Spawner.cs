@@ -1,7 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// A spawn point that creates enemies
 public class Spawner : MonoBehaviour
 {
     // Enemy prefabs this spawner picks from at random

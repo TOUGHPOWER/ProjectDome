@@ -1,34 +1,26 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
+// Enemy that explodes on contact: damages what it touches, then dies
 public class Exploder : MonoBehaviour
 {
+    // This enemy's health, damage and death logic
     private BaseEnemy enemyScript;
 
-    // Start is called before the first frame update
+    // Finds the enemy script on the same object
     void Start()
     {
         enemyScript = GetComponent<BaseEnemy>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-
+    // Takes damage when hit by the player's attack
     private void OnTriggerEnter2D(Collider2D collision)
     {
-
         if (collision.gameObject.CompareTag("PlayerAttack"))
         {
             enemyScript.TakeDamage(collision.gameObject.GetComponent<CircleAttack>().damageValue);
         }
-
     }
+
     // Explodes on the first thing it touches: damages it, then dies
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -38,26 +30,22 @@ public class Exploder : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             collision.gameObject.GetComponent<PlayerInfo>().TakeDamage(enemyScript.Damage);
-
-
             enemyScript.Die();
-
         }
         else if (collision.gameObject.CompareTag("Reactor") || collision.gameObject.CompareTag("Building"))
         {
+            // Only built buildings can be damaged
             Building buildingTouched = collision.gameObject.GetComponent<Building>();
             if (buildingTouched.IsBuilt)
             {
                 buildingTouched.TakeDamage(enemyScript.Damage);
                 enemyScript.Die();
             }
-
         }
         else if (collision.gameObject.CompareTag("Shield"))
         {
             collision.gameObject.GetComponent<Shield>().TakeDamage(enemyScript.Damage);
             enemyScript.Die();
         }
-        
     }
 }

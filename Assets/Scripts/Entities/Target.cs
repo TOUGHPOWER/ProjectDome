@@ -1,7 +1,7 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+// Marks an object that enemies can choose to attack
 public class Target : MonoBehaviour
 {
     // What kind of thing this target is (enemies choose by type)

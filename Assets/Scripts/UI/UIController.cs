@@ -1,23 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
+// The in-game HUD: energy, Reactor level and time played
 public class UIController : MonoBehaviour
 {
     [Header("Refs")]
+    // Where the shown values come from
     [SerializeField] private Reactor reactor;
     [SerializeField] private PlayerInfo playerInfo;
     [SerializeField] private DifficultyManager difficultyManager;
 
+    // Reactor level and timer texts
     [SerializeField] private TextMeshProUGUI reactorLevelText;
     [SerializeField] private TextMeshProUGUI timerText;
 
-    [Header("HP Bars")]
-    [SerializeField] private Image reactorHpFill;
-
     [Header("Currencies")]
+    // Energy text
     [SerializeField] private TextMeshProUGUI energyText;
 
     // Last values shown, so each text is only rebuilt when its value changes
@@ -26,15 +24,14 @@ public class UIController : MonoBehaviour
     private string lastTimerText;
 
 
-    // Start is called before the first frame update
+    // Finds the player and the Reactor
     void Start()
     {
         playerInfo = FindAnyObjectByType<PlayerInfo>();
         reactor = FindAnyObjectByType<Reactor>();
-
     }
 
-    // Update is called once per frame
+    // Refreshes the HUD texts that changed
     void Update()
     {
         UpdateEnergy();
@@ -65,6 +62,4 @@ public class UIController : MonoBehaviour
         lastTimerText = difficultyManager.elapsedTimeStr;
         timerText.text = lastTimerText;
     }
-
-   
 }

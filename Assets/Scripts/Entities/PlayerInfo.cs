@@ -1,25 +1,34 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
+// The player's health, currencies and energy depositing
 public class PlayerInfo : Entity
 {
-    
-    private float currentHP => CurrentHealth;
-    private float maxHP => MaxHealth;
+    // Player health at the start of the game
     [field: SerializeField] public int BaseMaxHealth { get; set; }
 
+    // Energy cap (not used yet) and energy the player has now
     [field:SerializeField] public int MaxNumEnergy { get; set; }
     [field: SerializeField] public int CurrentNumEnergy { get; set; }
+
+    // Crystal cap (not used yet) and crystals the player has now
     [field: SerializeField] public int MaxNumCrystals { get; set; }
     [field: SerializeField] public int CurrentNumCrystals { get; set; }
 
-    [SerializeField] float despositRate = 1f;
+    // Seconds between each energy point deposited into a building.
+    // (Renamed from "despositRate"; FormerlySerializedAs keeps the Inspector value.)
+    [FormerlySerializedAs("despositRate")]
+    [SerializeField] float depositRate = 1f;
+
+    // True while energy is being moved into a building
     [field: SerializeField] public bool isDepositing { get; set; }
+
+    // False after a deposit finishes or energy runs out, until the player leaves the building
     [field: SerializeField] public bool canDeposit { get; set; }
 
 
-    // Start is called before the first frame update
+    // Sets the starting health and allows depositing
     protected override void Start()
     {
         base.Start(); // runs the shared Entity setup first (respawn point, animator, scene loader)
@@ -27,18 +36,14 @@ public class PlayerInfo : Entity
         canDeposit = true;
     }
 
-    // Update is called once per frame
+    // Energy can't go below 0, and depositing stops when it runs out
     void Update()
     {
         if (CurrentNumEnergy <= 0)
         {
             CurrentNumEnergy = 0;
-
             canDeposit = false;
         }
-        
-
-
     }
 
     // Starts depositing into a building. The player runs the coroutine
@@ -48,7 +53,7 @@ public class PlayerInfo : Entity
         StartCoroutine(Depositing(targetBuilding));
     }
 
-    // Moves 1 energy into the building every despositRate seconds
+    // Moves 1 energy into the building every depositRate seconds
     // until it's built, repaired or upgraded, or the player leaves
     public IEnumerator Depositing(Building targetBuilding)
     {
@@ -71,6 +76,8 @@ public class PlayerInfo : Entity
                 if (targetBuilding.BuildingType == BuildingTypes.Reactor)
                 {
                     Reactor reactor = targetBuilding.GetComponent<Reactor>();
+
+                    // Reactor repair
                     if (targetBuilding.needsRepairs &&
                         targetBuilding.CurrentAmountDeposited >= targetBuilding.RepairCost)
                     {
@@ -84,6 +91,7 @@ public class PlayerInfo : Entity
                         targetBuilding.needsRepairs = false;
                         break;
                     }
+                    // Reactor upgrade
                     else if (!targetBuilding.needsRepairs && targetBuilding.CurrentAmountDeposited >= reactor.upgradeCost)
                     {
                         reactor.Upgrade();
@@ -96,6 +104,7 @@ public class PlayerInfo : Entity
                         break;
                     }
                 }
+                // Normal building repair
                 else if (targetBuilding.needsRepairs && targetBuilding.CurrentAmountDeposited >= targetBuilding.RepairCost)
                 {
                     targetBuilding.FullHPHeal();
@@ -104,14 +113,15 @@ public class PlayerInfo : Entity
                     break;
                 }
             }
-            else if (!targetBuilding.IsBuilt && targetBuilding.CurrentAmountDeposited >= targetBuilding.BuildCost)
+            // Building construction
+            else if (targetBuilding.CurrentAmountDeposited >= targetBuilding.BuildCost)
             {
                 targetBuilding.Build();
                 targetBuilding.CurrentAmountDeposited = 0;
                 break;
             }
 
-            yield return new WaitForSeconds(despositRate);
+            yield return new WaitForSeconds(depositRate);
         }
 
         canDeposit = false;
@@ -127,9 +137,10 @@ public class PlayerInfo : Entity
         canDeposit = true;    // the next building can start depositing straight away
     }
 
+    // Gives the player energy (used by the Extractor)
     public void AddEnergy(int amountToAdd)
     {
         CurrentNumEnergy += amountToAdd;
     }
-    
+
 }

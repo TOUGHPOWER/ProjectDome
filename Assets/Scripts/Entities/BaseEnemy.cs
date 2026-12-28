@@ -2,30 +2,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using NavMeshPlus;
-using System.IO;
-using System;
 
+// Enemy that walks on the NavMesh to the closest target it prefers
 public class BaseEnemy : Entity
 {
-    
+    // Health at spawn (scaled by DifficultyManager before Start runs)
     [field:SerializeField] public int StartingMaxHealth { get; set; }
+
+    // Damage dealt to what it hits
     [field: SerializeField] public int Damage { get; set; }
 
     [Header("AI")]
-    
-
+    // Target types in order of preference (the first type with a reachable target wins)
     [SerializeField] private List<EntityType> targetPreferences;
 
+    // Moves the enemy on the NavMesh
     [field: SerializeField] public NavMeshAgent Agent { private set; get; }
 
+    // The target it's heading to now (shown in the Inspector for debugging)
     [SerializeField] private GameObject currentTarget;
-    
 
-    [SerializeField] private float distanceToAttack;
+    // How far from a target to look for the nearest NavMesh point
     [SerializeField] float detectionRadius = 5f;
 
-    
+    // Seconds between target checks
     [SerializeField] float secondsToUpdateTarget;
 
     // Reused for every path check, so no new path object is created each update
@@ -34,53 +34,23 @@ public class BaseEnemy : Entity
     // Reused to read a path's corners without creating a new array each time
     private readonly Vector3[] cornersBuffer = new Vector3[32];
 
+    // Gets the agent early, so DifficultyManager can change its speed right after spawning
     private void Awake()
     {
         Agent = GetComponent<NavMeshAgent>();
         pathToTarget = new NavMeshPath();
     }
-    // Start is called before the first frame update
+
+    // Sets up the agent for 2D, sets health and starts looking for targets
     protected override void Start()
     {
         base.Start(); // runs the shared Entity setup first (respawn point, animator, scene loader)
-        
+
+        // 2D game: the agent shouldn't rotate the sprite or tilt it
         Agent.updateRotation = false;
         Agent.updateUpAxis = false;
         SetupHealthValues(StartingMaxHealth);
         StartCoroutine(UpdateTarget());
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        //CheckDistanceToAttack();
-        
-
-    }
-
-    private bool CheckDistanceToAttack()
-    {
-        if (!Agent.isStopped && Agent.remainingDistance <= distanceToAttack )
-        {
-            return true;
-        }
-        else
-        {
-            Agent.SetDestination(currentTarget.transform.position);
-            return false;
-        }
-
-        
-    }
-
-    private void Attack()
-    {
-        if (CheckDistanceToAttack() == true)
-        {
-            Agent.isStopped = true;
-            //Do attack here
-        }
-        
     }
 
     // Total length of a path, adding up the distance between its corners.
@@ -141,6 +111,7 @@ public class BaseEnemy : Entity
         }
     }
 
+    // Looks for the best target every secondsToUpdateTarget seconds
     IEnumerator UpdateTarget()
     {
         while (true)
@@ -149,6 +120,4 @@ public class BaseEnemy : Entity
             yield return new WaitForSeconds(secondsToUpdateTarget);
         }
     }
-
-    
 }

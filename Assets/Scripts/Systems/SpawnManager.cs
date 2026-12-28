@@ -4,43 +4,37 @@ using UnityEngine;
 
 public class SpawnManager : MonoBehaviour
 {
+    // Scales each new enemy to the current difficulty
     [SerializeField] DifficultyManager difficultyManager;
 
+    // Spawners an enemy can appear from
     [SerializeField] List<Spawner> availableSpawners;
 
+    // While true, enemies keep spawning
     [SerializeField] bool isSpawning;
 
+    // Seconds between spawns
     [SerializeField] float spawnRate;
 
-    // Start is called before the first frame update
+    // Finds the difficulty manager and starts spawning
     void Start()
     {
         difficultyManager = GetComponent<DifficultyManager>();
         StartCoroutine(SpawnEnemies());
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    // Spawns one enemy at a random spawner every spawnRate seconds
     private IEnumerator SpawnEnemies()
     {
         isSpawning = true;
         while (isSpawning)
         {
-            
-            foreach (Spawner spawner in availableSpawners)
-            {
-                if (spawner.recentSpawnedEnemy != null)
-                {
-                    difficultyManager.UpdateEnemyStats(spawner.recentSpawnedEnemy.GetComponent<BaseEnemy>());
-                }
-                
-            }
-            availableSpawners[Random.Range(0,availableSpawners.Count)].Spawn();
-            
+            Spawner spawner = availableSpawners[Random.Range(0, availableSpawners.Count)];
+            BaseEnemy newEnemy = spawner.Spawn();
+
+            // Scale only the new enemy, once
+            difficultyManager.UpdateEnemyStats(newEnemy);
+
             yield return new WaitForSeconds(spawnRate);
         }
     }

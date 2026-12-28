@@ -4,23 +4,13 @@ using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
+    // Enemy prefabs this spawner picks from at random
     [field:SerializeField] public List<GameObject> EnemiesToSpawn {get; private set; }
 
-    public GameObject recentSpawnedEnemy;
-    // Start is called before the first frame update
-    void Start()
+    // Spawns one random enemy at this spawner and returns it
+    public BaseEnemy Spawn()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    public void Spawn()
-    {
-        recentSpawnedEnemy = Instantiate(EnemiesToSpawn[Random.Range(0, EnemiesToSpawn.Count)],transform.position, Quaternion.identity);
+        GameObject enemy = Instantiate(EnemiesToSpawn[Random.Range(0, EnemiesToSpawn.Count)], transform.position, Quaternion.identity);
+        return enemy.GetComponent<BaseEnemy>();
     }
 }

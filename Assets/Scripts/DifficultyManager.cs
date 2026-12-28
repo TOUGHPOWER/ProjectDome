@@ -5,54 +5,55 @@ using UnityEngine;
 
 public class DifficultyManager : MonoBehaviour
 {
+    // How much enemy stats are multiplied by (1 = normal strength)
     [SerializeField] private float difficultyIncModifier;
 
+    // Added to the modifier each time the difficulty goes up
     [SerializeField] private float modifierIncreaseValue;
 
+    // Names of the difficulties, in order: Easy, Medium, Hard
     [SerializeField] private string[] difficulties;
 
+    // Name of the current difficulty (shown in the Inspector)
     [SerializeField] private string currentDifficulty;
 
-    //Timeframe in Minutes
-    private (float min, float max) easyTimeframe = (0f, 2f);
+    // Minute of play when each difficulty starts
+    private const float MediumStartMinute = 2f;
+    private const float HardStartMinute = 3f;
 
-    private (float min, float max) mediumTimeframe = (2.1f, 3f);
+    // Position of the current difficulty in the difficulties array (0 = Easy)
+    private int currentDifficultyIndex;
 
-    private (float min, float max) hardTimeframe = (3.1f, Mathf.Infinity);
-
+    // Total time played, in seconds
     private float elapsedTime;
+
+    // Time played as text (hh:mm:ss), shown by the UI
     public string elapsedTimeStr {private set; get; }
 
+    // Time played split into hours, minutes and seconds
     public int elapsedTimeHours { private set; get; }
     public int elapsedTimeMinutes { private set; get; }
-
     public int elapsedTimeSeconds { private set; get; }
-
-    private int lastElapsedTimeMinutes;
 
     [SerializeField] List<GameObject> enemyPrefabs;
 
 
-    // Start is called before the first frame update
+    // Starts the timer at 0 on the first difficulty
     void Start()
     {
         elapsedTime = 0f;
-        UpdateDificulty();
+        currentDifficultyIndex = 0;
+        currentDifficulty = difficulties[0];
     }
 
-    // Update is called once per frame
+    // Counts time and checks if the difficulty should go up
     void Update()
     {
         RunTimer();
-
-        if(elapsedTimeMinutes != lastElapsedTimeMinutes)
-        {
-            lastElapsedTimeMinutes = elapsedTimeMinutes;
-            UpdateDificulty();
-        }
-
+        UpdateDifficulty();
     }
 
+    // Adds this frame's time and updates the hh:mm:ss values
     private void RunTimer()
     {
         elapsedTime += Time.deltaTime;
@@ -63,38 +64,42 @@ public class DifficultyManager : MonoBehaviour
         elapsedTimeStr = string.Format("{0:00}:{1:00}:{2:00}", elapsedTimeHours, elapsedTimeMinutes, elapsedTimeSeconds);
     }
 
-    private void UpdateDificulty()
+    // Moves to a harder difficulty when its start minute is reached
+    private void UpdateDifficulty()
     {
-        if(elapsedTimeMinutes == easyTimeframe.min)
-        {
-            currentDifficulty = difficulties[0];
+        // Total minutes played (doesn't go back to 0 after an hour)
+        float elapsedMinutes = elapsedTime / 60f;
 
-        }
-        else if(elapsedTimeMinutes == mediumTimeframe.min)
+        // Find which difficulty this time belongs to
+        int newDifficultyIndex = 0;
+        if (elapsedMinutes >= HardStartMinute)
         {
-            currentDifficulty = difficulties[1];
-            UpdateDifficultyModifier();
+            newDifficultyIndex = 2;
         }
-        else if (elapsedTimeMinutes == hardTimeframe.min)
+        else if (elapsedMinutes >= MediumStartMinute)
         {
-            currentDifficulty = difficulties[2];
-            UpdateDifficultyModifier();
+            newDifficultyIndex = 1;
+        }
+
+        // Only go up, and only once per difficulty
+        if (newDifficultyIndex > currentDifficultyIndex)
+        {
+            currentDifficultyIndex = newDifficultyIndex;
+            currentDifficulty = difficulties[currentDifficultyIndex];
+            difficultyIncModifier += modifierIncreaseValue;
         }
     }
 
-    private void UpdateDifficultyModifier()
-    {
-        difficultyIncModifier += modifierIncreaseValue;
-    }
-
+    // Scales a newly spawned enemy once. Call it right after Instantiate,
+    // before the enemy's Start() runs, so the health change is used.
     public void UpdateEnemyStats(BaseEnemy enemyScript)
     {
-        enemyScript.MaxHealth = Convert.ToInt32(MathF.Round(enemyScript.MaxHealth * difficultyIncModifier));
-        
-        enemyScript.Agent.speed = Convert.ToInt32(MathF.Round(enemyScript.Agent.speed * difficultyIncModifier));
+        enemyScript.StartingMaxHealth = Mathf.RoundToInt(enemyScript.StartingMaxHealth * difficultyIncModifier);
 
-        enemyScript.Damage = Convert.ToInt32(MathF.Round(enemyScript.Damage * difficultyIncModifier));
+        enemyScript.Damage = Mathf.RoundToInt(enemyScript.Damage * difficultyIncModifier);
 
+        // Speed is a float, so it isn't rounded
+        enemyScript.Agent.speed *= difficultyIncModifier;
     }
 
 

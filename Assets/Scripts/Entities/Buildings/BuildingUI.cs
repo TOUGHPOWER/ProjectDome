@@ -8,6 +8,12 @@ public class BuildingUI : MonoBehaviour
 {
     private Building parentBuilding;
 
+    // The Reactor script, if this is the Reactor (looked up once in Start)
+    private Reactor reactor;
+
+    // Cost shown last time, so the text is only rebuilt when it changes
+    private int lastShownCost = int.MinValue;
+
     [SerializeField] TextMeshProUGUI buildingCostText;
     [SerializeField] GameObject buildingCostObj;
     [SerializeField] Image statusIcon;
@@ -21,6 +27,7 @@ public class BuildingUI : MonoBehaviour
     {
         parentBuilding = GetComponentInParent<Building>();
         buildingCostText = GetComponentInChildren<TextMeshProUGUI>();
+        reactor = parentBuilding.GetComponent<Reactor>();
     }
 
     // Update is called once per frame
@@ -32,21 +39,21 @@ public class BuildingUI : MonoBehaviour
 
     private void UpdateCostText()
     {
-        float currentRepairCost = parentBuilding.RepairCost - parentBuilding.CurrentAmountDeposited;
-        float currentBuildCost = parentBuilding.BuildCost - parentBuilding.CurrentAmountDeposited;
+        int currentRepairCost = parentBuilding.RepairCost - parentBuilding.CurrentAmountDeposited;
+        int currentBuildCost = parentBuilding.BuildCost - parentBuilding.CurrentAmountDeposited;
         
 
         if (parentBuilding.BuildingType == BuildingTypes.Reactor)
         {
             buildingCostObj.SetActive(true);
-            float currentUpgCost = parentBuilding.GetComponent<Reactor>().upgradeCost - parentBuilding.CurrentAmountDeposited;
+            int currentUpgCost = reactor.upgradeCost - parentBuilding.CurrentAmountDeposited;
             if (parentBuilding.needsRepairs)
             {
-                buildingCostText.text = currentRepairCost.ToString();
+                SetCostText(currentRepairCost);
             }
             else
             {
-                buildingCostText.text = currentUpgCost.ToString();
+                SetCostText(currentUpgCost);
             }
 
         }
@@ -55,12 +62,12 @@ public class BuildingUI : MonoBehaviour
             if (parentBuilding.IsBuilt && parentBuilding.needsRepairs)
             {
                 buildingCostObj.SetActive(true);
-                buildingCostText.text = currentRepairCost.ToString();
+                SetCostText(currentRepairCost);
             }
             else if (!parentBuilding.IsBuilt)
             {
                 buildingCostObj.SetActive(true);
-                buildingCostText.text = currentBuildCost.ToString();
+                SetCostText(currentBuildCost);
             }
             else
             {
@@ -68,6 +75,14 @@ public class BuildingUI : MonoBehaviour
             }
         }
 
+    }
+
+    // Changes the cost text only if the number is different from last time
+    private void SetCostText(int cost)
+    {
+        if (cost == lastShownCost) return;
+        lastShownCost = cost;
+        buildingCostText.text = cost.ToString();
     }
 
     private void UpdateStatusIcon()

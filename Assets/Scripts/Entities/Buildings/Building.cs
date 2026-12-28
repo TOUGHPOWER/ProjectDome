@@ -35,6 +35,9 @@ public class Building : Entity
     [SerializeField] private Sprite destroyedSprite;
     [SerializeField] private Color notShieldedColor;
 
+    // The building slot's SpriteRenderer, looked up once in Start
+    private SpriteRenderer buildingSlotSR;
+
     // Start is called before the first frame update
     protected override void Start()
     {
@@ -42,6 +45,7 @@ public class Building : Entity
         playerInfo = FindObjectOfType<PlayerInfo>();
         buildingSR = gameObject.GetComponent<SpriteRenderer>();
         buildingSR.sprite = currentBuildingSprite;
+        buildingSlotSR = buildingSlot.GetComponent<SpriteRenderer>();
         if (BuildingType == BuildingTypes.Reactor)
         {
             isShielded = true;
@@ -50,7 +54,7 @@ public class Building : Entity
 
         if (!isShielded)
         {
-            buildingSlot.GetComponent<SpriteRenderer>().color = notShieldedColor;
+            buildingSlotSR.color = notShieldedColor;
         }
 
         UpdateRepairCost();
@@ -77,7 +81,6 @@ public class Building : Entity
                         buildingSR.sprite = destroyedSprite;
                         // Enemies stop choosing this building until it's rebuilt
                         GetComponent<Target>().enabled = false;
-                        Debug.Log("I was destroyed");
                     }
                     else
                     {
@@ -97,7 +100,7 @@ public class Building : Entity
                 playerInfo.StartDepositing(this);
             }
 
-            buildingSlot.GetComponent<SpriteRenderer>().color = Color.white;
+            buildingSlotSR.color = Color.white;
 
         }
     }
@@ -109,7 +112,6 @@ public class Building : Entity
         if (MaxHealth <= 0) return;
 
         currentHPPercentage = MathF.Round(((float) CurrentHealth / (float) MaxHealth) * 100);
-        print($"Current HP %:{currentHPPercentage}");
 
         // Full health: nothing to repair.
         // Checks the real health, not the rounded % (99.5% would round to 100)
@@ -187,7 +189,6 @@ public class Building : Entity
 
         if (collision.gameObject.CompareTag("Shield"))
         {
-            Debug.Log("Collided with Shield");
             isShielded = true;
         }
     }

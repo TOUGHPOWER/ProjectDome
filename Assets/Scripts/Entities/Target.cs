@@ -11,9 +11,23 @@ public class Target : MonoBehaviour
     // instead of searching the whole scene.
     public static readonly List<Target> All = new List<Target>();
 
+    // This target's Rigidbody2D, if it has one (looked up once)
+    private Rigidbody2D rb;
+
+    // Where enemies should head: the Rigidbody2D position if there is one, otherwise the transform
+    public Vector3 Position
+    {
+        get
+        {
+            if (rb != null) return rb.position;
+            return transform.position;
+        }
+    }
+
     // Added to the list when the object or component turns on
     private void OnEnable()
     {
+        if (rb == null) rb = GetComponent<Rigidbody2D>();
         All.Add(this);
     }
 

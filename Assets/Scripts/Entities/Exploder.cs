@@ -38,8 +38,7 @@ public class Exploder : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             collision.gameObject.GetComponent<PlayerInfo>().TakeDamage(enemyScript.Damage);
-            
-            print($"Touched:{collision.gameObject.name}");
+
 
             enemyScript.Die();
 
@@ -57,7 +56,6 @@ public class Exploder : MonoBehaviour
         else if (collision.gameObject.CompareTag("Shield"))
         {
             collision.gameObject.GetComponent<Shield>().TakeDamage(enemyScript.Damage);
-            print($"Touched:{collision.gameObject.name}");
             enemyScript.Die();
         }
         

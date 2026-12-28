@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class Currency : MonoBehaviour
 {
-    [SerializeField] PlayerInfo playerInfo;
+    // The player, shared by every pickup so it is only searched for once
+    private static PlayerInfo playerInfo;
     [SerializeField] Currencies currencyType;
     [SerializeField] Sprite currencyObjectSprite;
     [SerializeField] int minValue;
@@ -13,7 +14,8 @@ public class Currency : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-       playerInfo = FindAnyObjectByType<PlayerInfo>();
+       // Search only if not found yet (or the scene was reloaded and the old player is gone)
+       if (playerInfo == null) playerInfo = FindAnyObjectByType<PlayerInfo>();
     }
 
     // Update is called once per frame

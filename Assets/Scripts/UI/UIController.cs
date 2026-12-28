@@ -20,6 +20,11 @@ public class UIController : MonoBehaviour
     [Header("Currencies")]
     [SerializeField] private TextMeshProUGUI energyText;
 
+    // Last values shown, so each text is only rebuilt when its value changes
+    private int lastEnergy = -1;
+    private int lastUpgradeLevel = -1;
+    private string lastTimerText;
+
 
     // Start is called before the first frame update
     void Start()
@@ -32,19 +37,33 @@ public class UIController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        energyText.text = playerInfo.CurrentNumEnergy.ToString();
+        UpdateEnergy();
         UpdateLevels();
         UpdateTimer();
     }
 
+    // Shows the player's energy (only when it changed)
+    private void UpdateEnergy()
+    {
+        if (playerInfo.CurrentNumEnergy == lastEnergy) return;
+        lastEnergy = playerInfo.CurrentNumEnergy;
+        energyText.text = lastEnergy.ToString();
+    }
+
+    // Shows the Reactor level (only when it changed)
     private void UpdateLevels()
     {
+        if (reactor.currentUpgradeLevel == lastUpgradeLevel) return;
+        lastUpgradeLevel = reactor.currentUpgradeLevel;
         reactorLevelText.text = $"Level Reached for Restoration: {reactor.currentUpgradeLevel} / {reactor.maxUpgradeLevel}";
     }
 
+    // Shows the time played (the timer text only changes once a second)
     private void UpdateTimer()
     {
-        timerText.text = difficultyManager.elapsedTimeStr;
+        if (difficultyManager.elapsedTimeStr == lastTimerText) return;
+        lastTimerText = difficultyManager.elapsedTimeStr;
+        timerText.text = lastTimerText;
     }
 
    

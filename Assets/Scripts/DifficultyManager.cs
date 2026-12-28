@@ -27,6 +27,9 @@ public class DifficultyManager : MonoBehaviour
     // Total time played, in seconds
     private float elapsedTime;
 
+    // Whole seconds shown last time, so the timer text is only rebuilt once a second
+    private int lastTotalSeconds = -1;
+
     // Time played as text (hh:mm:ss), shown by the UI
     public string elapsedTimeStr {private set; get; }
 
@@ -53,14 +56,19 @@ public class DifficultyManager : MonoBehaviour
         UpdateDifficulty();
     }
 
-    // Adds this frame's time and updates the hh:mm:ss values
+    // Adds this frame's time. The hh:mm:ss values and text are only
+    // rebuilt when a new second starts (building text every frame creates garbage)
     private void RunTimer()
     {
         elapsedTime += Time.deltaTime;
 
-        elapsedTimeHours = Mathf.FloorToInt(elapsedTime / 3600f);
-        elapsedTimeMinutes = Mathf.FloorToInt((elapsedTime % 3600f) / 60f);
-        elapsedTimeSeconds = Mathf.FloorToInt(elapsedTime % 60f);
+        int totalSeconds = Mathf.FloorToInt(elapsedTime);
+        if (totalSeconds == lastTotalSeconds) return;
+        lastTotalSeconds = totalSeconds;
+
+        elapsedTimeHours = totalSeconds / 3600;
+        elapsedTimeMinutes = (totalSeconds % 3600) / 60;
+        elapsedTimeSeconds = totalSeconds % 60;
         elapsedTimeStr = string.Format("{0:00}:{1:00}:{2:00}", elapsedTimeHours, elapsedTimeMinutes, elapsedTimeSeconds);
     }
 

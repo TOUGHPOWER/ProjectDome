@@ -16,7 +16,6 @@ public class CheckForPlayer : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             parentBuilding.PlayerInBuilding = true;
-            print("Hi Player");
         }
 
         

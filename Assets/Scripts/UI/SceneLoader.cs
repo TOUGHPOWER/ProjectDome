@@ -5,30 +5,40 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
+    // Loads the game scene
     public void LoadGame()
     {
-        SceneManager.LoadScene("Game");
-
+        LoadScene("Game");
     }
 
+    // Loads the main menu
     public void LoadMainMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        LoadScene("MainMenu");
     }
 
+    // Loads the win screen
     public void LoadWinMenu()
     {
-        SceneManager.LoadScene("WinMenu");
+        LoadScene("WinMenu");
     }
 
+    // Loads the lose screen
     public void LoadLoseScene()
     {
-        SceneManager.LoadScene("LoseMenu");
+        LoadScene("LoseMenu");
     }
 
+    // Closes the game (does nothing inside the Unity Editor)
     public void QuitGame()
     {
         Application.Quit();
+    }
 
+    // Loads a scene at normal speed, in case it was loaded while paused (timeScale 0)
+    private void LoadScene(string sceneName)
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(sceneName);
     }
 }

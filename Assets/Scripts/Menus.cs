@@ -4,31 +4,38 @@ using UnityEngine;
 
 public class Menus : MonoBehaviour
 {
+    // Pause menu panel, shown while the game is paused
     [SerializeField] GameObject pauseMenu;
+
+    // In-game HUD, hidden while the game is paused
     [SerializeField] GameObject gameMenu;
-    // Start is called before the first frame update
+
+    // The game starts unpaused
     void Start()
     {
-        pauseMenu.SetActive(false);
-        gameMenu.SetActive(true);
+        SetPaused(false);
     }
 
-    // Update is called once per frame
+    // Escape (the "Cancel" button) opens or closes the pause menu
     void Update()
     {
         if (Input.GetButtonDown("Cancel"))
         {
-            pauseMenu.SetActive(true);
-            gameMenu.SetActive(false);
-            Time.timeScale = 0;
+            SetPaused(!pauseMenu.activeSelf);
         }
-        
     }
 
+    // Closes the pause menu (called by the Resume button)
     public void DisablePauseMenu()
     {
-        pauseMenu.SetActive(false);
-        gameMenu.SetActive(true);
-        Time.timeScale = 1;
+        SetPaused(false);
+    }
+
+    // Shows or hides the pause menu and freezes or resumes the game
+    private void SetPaused(bool paused)
+    {
+        pauseMenu.SetActive(paused);
+        gameMenu.SetActive(!paused);
+        Time.timeScale = paused ? 0f : 1f;
     }
 }

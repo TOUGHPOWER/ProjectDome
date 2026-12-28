@@ -127,10 +127,11 @@ public class Building : Entity
             }
         }
 
-        // Deposit only while the player is here and holding Space
-        if (PlayerInBuilding && Input.GetKey(KeyCode.Space))
+        // The player is here and there is something to pay
+        if (PlayerInBuilding && CurrentCost > 0)
         {
-            playerInfo.Deposit(this);
+            playerInfo.DepositOfferFrame = Time.frameCount; // tells the HUD to show the hint
+            if (Input.GetKey(KeyCode.Space)) playerInfo.Deposit(this);
         }
 
         buildingSlotSR.color = Color.white;

@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
+// Types of pickups the player can collect
 public enum Currencies
 {
     Crystal,

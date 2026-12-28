@@ -1,71 +1,48 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
+// Health bar slider for the player, the Reactor or the shield
 public class HealthBar : MonoBehaviour
 {
-    
-    //[SerializeField] private Building building;
-    private PlayerInfo playerInfo;
-    private Building generator;
-    private Shield shield;
-
+    // Which entity this bar shows (Player, Reactor or Shield)
     [SerializeField] private EntityType entity;
 
-     private Slider healthBar;
+    // The entity found for that type
+    private Entity trackedEntity;
 
-    // Start is called before the first frame update
+    // The slider on this object
+    private Slider healthBar;
+
+    // Finds the slider and the entity to show
     void Start()
     {
-        GetRespectiveRef();
         healthBar = GetComponent<Slider>();
+        trackedEntity = FindTrackedEntity();
     }
 
-    // Update is called once per frame
+    // Shows the entity's health
     void Update()
     {
-        UpdateHealthBar();
+        if (trackedEntity == null) return;
+        healthBar.maxValue = trackedEntity.MaxHealth;
+        healthBar.value = trackedEntity.CurrentHealth;
     }
 
-    private void GetRespectiveRef()
+    // Returns the entity matching the chosen type
+    private Entity FindTrackedEntity()
     {
         if (entity == EntityType.Player)
         {
-            playerInfo = FindObjectOfType<PlayerInfo>();
+            return FindObjectOfType<PlayerInfo>();
         }
-        else if (entity == EntityType.Reactor)
+        if (entity == EntityType.Reactor)
         {
-            generator = FindObjectOfType<Reactor>().GetComponent<Building>();
+            return FindObjectOfType<Reactor>().GetComponent<Building>();
         }
-        else if (entity == EntityType.Shield)
+        if (entity == EntityType.Shield)
         {
-            shield = FindObjectOfType<Shield>();
+            return FindObjectOfType<Shield>();
         }
+        return null;
     }
-
-    private void UpdateHealthBar()
-    {
-        if (entity == EntityType.Player)
-        {
-            SetupHealthBarValues(playerInfo);
-        }
-        else if (entity == EntityType.Reactor)
-        {
-            SetupHealthBarValues(generator);
-        }
-        else if (entity == EntityType.Shield)
-        {
-            SetupHealthBarValues(shield);
-        }
-    }
-
-    private void SetupHealthBarValues(Entity theEntity)
-    {
-        healthBar.maxValue = theEntity.MaxHealth;
-        healthBar.value = theEntity.CurrentHealth;
-    }
-    
-
-
 }

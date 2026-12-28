@@ -1,35 +1,32 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// Deposit area around a building: tells the building when the player is inside
 public class CheckForPlayer : MonoBehaviour
 {
+    // The building this area belongs to
     [SerializeField] Building parentBuilding;
-    // Start is called before the first frame update
+
+    // Finds the building on the parent object
     void Start()
     {
-       parentBuilding = gameObject.GetComponentInParent<Building>(); 
+       parentBuilding = gameObject.GetComponentInParent<Building>();
     }
 
+    // Player entered: the building can start taking energy
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
             parentBuilding.PlayerInBuilding = true;
-            print("Hi Player");
         }
-
-        
     }
 
+    // Player left: the building stops taking energy
     private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            // Player left: stop depositing into this building
             parentBuilding.PlayerInBuilding = false;
-            parentBuilding.playerInfo.DisableDepositing();
-
         }
     }
 }

@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
+// Moves the player with the keyboard or a controller
 public class PlayerMovement : MonoBehaviour
 {
     // Movement speed in units per second

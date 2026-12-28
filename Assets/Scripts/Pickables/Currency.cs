@@ -38,7 +38,8 @@ public class Currency : MonoBehaviour
     {
         if (collision.tag == "Player")
         {
-            AddCurrency(Random.Range(minValue,maxValue));
+            // +1 because Random.Range with ints never returns the max value
+            AddCurrency(Random.Range(minValue, maxValue + 1));
             Destroy(gameObject);
         }
     }

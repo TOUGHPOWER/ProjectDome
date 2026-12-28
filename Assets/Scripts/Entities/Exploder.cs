@@ -29,8 +29,12 @@ public class Exploder : MonoBehaviour
         }
 
     }
+    // Explodes on the first thing it touches: damages it, then dies
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        // Already exploded this frame: don't damage a second thing
+        if (enemyScript.IsDead) return;
+
         if (collision.gameObject.CompareTag("Player"))
         {
             collision.gameObject.GetComponent<PlayerInfo>().TakeDamage(enemyScript.Damage);

@@ -30,16 +30,10 @@ public class Reactor : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        if (buildingSystem.CurrentHealth <= 0)
-        {
-            sceneLoader.LoadLoseScene();
-            print("Load Lose Scene");
-        }
-    }
+    // (The lose scene is loaded by Entity.Die() when the Reactor's HP reaches 0)
 
+    // Levels up the Reactor: more HP, a stronger and bigger shield, and a higher next cost.
+    // Reaching the max level wins the game.
     public void Upgrade()
     {
         Shield shield = shieldObj.GetComponent<Shield>();
@@ -47,6 +41,7 @@ public class Reactor : MonoBehaviour
         if(currentUpgradeLevel >= maxUpgradeLevel)
         {
             sceneLoader.LoadWinMenu();
+            return; // game won, nothing else to upgrade
         }
         
         //Increase Generator Max HP and Heal to Max

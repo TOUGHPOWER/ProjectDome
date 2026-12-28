@@ -79,17 +79,10 @@ public class Building : Entity
                         GetComponent<Target>().enabled = false;
                         Debug.Log("I was destroyed");
                     }
-                    else if (CurrentHealth < MaxHealth)
+                    else
                     {
+                        // Damaged or healed: update the HP %, repair cost and needsRepairs
                         UpdateRepairCost();
-                    }
-                    else if (currentHPPercentage == 100)
-                    {
-                        needsRepairs = false;
-                    }
-                    else 
-                    {
-                        currentHPPercentage = 100;
                     }
                     
                 }
@@ -109,31 +102,38 @@ public class Building : Entity
         }
     }
     
+    // Updates the HP %, whether the building needs repairs, and how much a repair costs
     private void UpdateRepairCost()
     {
+        // Not built yet (no max health): nothing to calculate
+        if (MaxHealth <= 0) return;
+
         currentHPPercentage = MathF.Round(((float) CurrentHealth / (float) MaxHealth) * 100);
         print($"Current HP %:{currentHPPercentage}");
 
-        float RepairCostMultiplier = 0;
-       
+        // Full health: nothing to repair.
+        // Checks the real health, not the rounded % (99.5% would round to 100)
+        if (CurrentHealth >= MaxHealth)
+        {
+            needsRepairs = false;
+            RepairCost = 0;
+            return;
+        }
+
+        needsRepairs = true;
+
+        // Below 10% HP a repair costs double; otherwise the cost grows as HP drops
+        float repairCostMultiplier;
         if (currentHPPercentage < 10)
         {
-            RepairCostMultiplier = 2;
-            needsRepairs = true;
+            repairCostMultiplier = 2f;
         }
-        else if (currentHPPercentage < 100)
+        else
         {
-            RepairCostMultiplier = 1f + ((100f - currentHPPercentage) / 100f);
-            needsRepairs = true;
+            repairCostMultiplier = 1f + ((100f - currentHPPercentage) / 100f);
         }
 
-        
-        //print($"Current R.C.M:{RepairCostMultiplier}");
-
-        RepairCost = Convert.ToInt32(MathF.Round(BaseRepairCost * RepairCostMultiplier));
-
-        //print($"Current Repair Cost:{RepairCost}");
-
+        RepairCost = Mathf.RoundToInt(BaseRepairCost * repairCostMultiplier);
     }
 
     

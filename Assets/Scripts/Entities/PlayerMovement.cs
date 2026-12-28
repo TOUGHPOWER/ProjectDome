@@ -32,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 input = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
 
         // Velocity is already per second, so no Time.deltaTime here
-        playerRb.velocity = input * baseSpeed * speedMultiplier;
+        playerRb.linearVelocity = input * baseSpeed * speedMultiplier;
     }
 
 

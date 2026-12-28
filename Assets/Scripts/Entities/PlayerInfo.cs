@@ -23,6 +23,9 @@ public class PlayerInfo : Entity
     // Game time when the next energy point can be deposited
     private float nextDepositTime;
 
+    // Last frame a building could take energy from the player (the HUD uses it for the hint)
+    public int DepositOfferFrame { get; set; }
+
 
     // Sets the starting health
     protected override void Start()

@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-// The in-game HUD: energy, Reactor level and time played
+// The in-game HUD: energy, Reactor level, time played and the deposit hint
 public class UIController : MonoBehaviour
 {
     [Header("Refs")]
@@ -23,12 +23,31 @@ public class UIController : MonoBehaviour
     private int lastUpgradeLevel = -1;
     private string lastTimerText;
 
+    // "Hold SPACE" hint on the lower part of the screen
+    private TextMeshProUGUI depositPrompt;
 
-    // Finds the player and the Reactor
+
+    // Finds the player and the Reactor, and creates the deposit hint
     void Start()
     {
         playerInfo = FindAnyObjectByType<PlayerInfo>();
         reactor = FindAnyObjectByType<Reactor>();
+        CreateDepositPrompt();
+    }
+
+    // Copies the energy text, so the hint matches the HUD and needs no editor setup.
+    // It shares the energy text's parent, so it also hides when the game is paused.
+    private void CreateDepositPrompt()
+    {
+        depositPrompt = Instantiate(energyText, energyText.transform.parent);
+        depositPrompt.text = "Hold SPACE";
+        depositPrompt.alignment = TextAlignmentOptions.Center;
+
+        RectTransform rect = depositPrompt.rectTransform;
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.25f); // centered, a quarter up the screen
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = new Vector2(600f, 50f); // wide enough to stay on one line
+        depositPrompt.enabled = false;
     }
 
     // Refreshes the HUD texts that changed
@@ -37,6 +56,13 @@ public class UIController : MonoBehaviour
         UpdateEnergy();
         UpdateLevels();
         UpdateTimer();
+    }
+
+    // Runs after every building's Update, so it knows if one offered a deposit this frame
+    void LateUpdate()
+    {
+        depositPrompt.enabled = playerInfo.DepositOfferFrame == Time.frameCount
+            && playerInfo.CurrentNumEnergy > 0;
     }
 
     // Shows the player's energy (only when it changed)

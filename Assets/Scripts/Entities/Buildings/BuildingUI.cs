@@ -26,9 +26,6 @@ public class BuildingUI : MonoBehaviour
     [SerializeField] Sprite upgradeIcon;
     [SerializeField] Sprite buildIcon;
 
-    // "Hold SPACE" hint shown under the cost
-    private TextMeshProUGUI promptText;
-
 
     // Finds the building, its cost text and its Reactor script (if any)
     void Start()
@@ -36,30 +33,13 @@ public class BuildingUI : MonoBehaviour
         parentBuilding = GetComponentInParent<Building>();
         buildingCostText = GetComponentInChildren<TextMeshProUGUI>();
         reactor = parentBuilding.GetComponent<Reactor>();
-
-        // Copy the cost text to make the hint, so nothing has to be added in the editor
-        promptText = Instantiate(buildingCostText, buildingCostText.transform.parent);
-        promptText.text = "Hold SPACE";
-        promptText.enableWordWrapping = false; // keep it on one line
-        promptText.rectTransform.anchoredPosition += Vector2.down * 0.2f; // place it below the cost
-        promptText.enabled = false;
     }
 
-    // Refreshes the cost, icon and hint
+    // Refreshes the cost and icon
     void Update()
     {
         UpdateCostText();
         UpdateStatusIcon();
-        UpdatePrompt();
-    }
-
-    // Shows the hint only when holding Space would actually deposit something
-    private void UpdatePrompt()
-    {
-        promptText.enabled = parentBuilding.PlayerInBuilding
-            && parentBuilding.isShielded
-            && parentBuilding.CurrentCost > 0
-            && parentBuilding.playerInfo.CurrentNumEnergy > 0;
     }
 
     // Shows the energy still needed to build, repair or upgrade

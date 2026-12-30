@@ -40,7 +40,7 @@ public class UIController : MonoBehaviour
     private void CreateDepositPrompt()
     {
         depositPrompt = Instantiate(energyText, energyText.transform.parent);
-        depositPrompt.text = "Hold SPACE";
+        depositPrompt.text = "Hold SPACE to Deposit";
         depositPrompt.alignment = TextAlignmentOptions.Center;
 
         RectTransform rect = depositPrompt.rectTransform;
